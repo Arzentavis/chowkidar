@@ -1,3 +1,5 @@
+import { logLine } from "../log-text.ts";
+
 export class HttpError extends Error {
   readonly status: number;
 
@@ -59,7 +61,7 @@ export class JsonClient {
     const text = await response.text();
     if (!response.ok) {
       // Request headers are never included, so a token cannot reach a log or a report.
-      throw new HttpError(response.status, `${method} ${path.split("?")[0]} returned ${response.status}: ${text.slice(0, 300)}`);
+      throw new HttpError(response.status, `${method} ${path.split("?")[0]} returned ${response.status}: ${logLine(text).slice(0, 300)}`);
     }
     return (text === "" ? undefined : JSON.parse(text)) as T;
   }
