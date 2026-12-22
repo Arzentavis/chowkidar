@@ -46,6 +46,17 @@ describe("a night", () => {
     assert.equal(night.status, "finished");
     assert.match(night.stopReason ?? "", /3 fixes in a row/);
     assert.equal(world.effects("worker").length, 3);
+    // The rejected ones are finished for good, so only the two that were not tried are left.
+    assert.equal(night.eligibleOpen, 2);
+    assert.match(readFileSync(path.join(world.dir, "one", "report.md"), "utf8"), /Eligible issues still open: 2\n/);
+  });
+
+  it("ends normally when SonarQube cannot say what is still open", async (t) => {
+    const world = new FakeWorld(tempDir(t), { issues: issues.slice(0, 1), failingPolls: [2] });
+    const night = await runNight({ runId: "one", resume: false }, world.deps("one"), world.dir);
+    assert.equal(night.status, "finished");
+    assert.equal(night.eligibleOpen, null);
+    assert.match(readFileSync(path.join(world.dir, "one", "report.md"), "utf8"), /still open: unknown, because SonarQube/);
   });
 
   it("stops at once when a revert needs a person", async (t) => {

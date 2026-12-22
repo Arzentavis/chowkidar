@@ -1,18 +1,19 @@
 import type { NightState } from "../night/state.ts";
 import type { IssueState } from "../types.ts";
+import { countNeedsYou, needsYou } from "./facts.ts";
 
 /*
- * The only part of the report a model may write: a short intro and one plain sentence per rejection. Code writes every
+ * The only part of the report a model may write: a one-line greeting and one plain sentence per rejection. Code writes every
  * count, list, link and original reason. These checks drop any text that states such a fact itself.
  */
 
 export interface Wording {
-  intro: string;
+  greeting: string;
   /** One sentence per rejected issue, by issue key. */
   rejected: Record<string, string>;
 }
 
-const MAX_INTRO = 400;
+const MAX_GREETING = 200;
 const MAX_SENTENCE = 240;
 const COUNT_WORDS = new Set(
   (
@@ -47,6 +48,7 @@ export function wordingPrompt(night: NightState): string {
   const facts = {
     somethingWasMerged: byOutcome(night, "merged").length > 0,
     stoppedEarlyBecause: night.stopReason,
+    somethingNeedsAPerson: countNeedsYou(needsYou(night)) > 0,
     rejected
   };
   return [
@@ -56,7 +58,7 @@ export function wordingPrompt(night: NightState): string {
     JSON.stringify(facts, null, 2),
     "",
     "Reply with JSON only, in this shape:",
-    '{"intro": "a sentence or two on how the night went", "rejected": {"<ref>": "a plain sentence on why it was rejected"}}',
+    '{"greeting": "one friendly line that says good morning and how the night went", "rejected": {"<ref>": "a plain sentence on why it was rejected"}}',
     "Give exactly the refs above. If there are none, give an empty object.",
     "The report already shows the counts, files, rules and links. Your text is thrown away if it contains any of these:",
     "- digits",
@@ -82,10 +84,10 @@ function checkText(text: unknown, where: string, maxLength: number, mayClaimMerg
   return text.trim();
 }
 
-function parseReply(reply: string): { intro?: unknown; rejected?: unknown } {
+function parseReply(reply: string): { greeting?: unknown; rejected?: unknown } {
   try {
     // A model may wrap its JSON in a sentence or a code fence.
-    return JSON.parse(reply.slice(reply.indexOf("{"), reply.lastIndexOf("}") + 1)) as { intro?: unknown; rejected?: unknown };
+    return JSON.parse(reply.slice(reply.indexOf("{"), reply.lastIndexOf("}") + 1)) as { greeting?: unknown; rejected?: unknown };
   } catch (error) {
     throw new Error("the reply is not JSON", { cause: error });
   }
@@ -94,7 +96,7 @@ function parseReply(reply: string): { intro?: unknown; rejected?: unknown } {
 /** Turns the model's reply into wording, or throws with the reason it cannot be used. */
 export function checkWording(reply: string, night: NightState): Wording {
   const parsed = parseReply(reply);
-  const intro = checkText(parsed.intro, "the intro", MAX_INTRO, byOutcome(night, "merged").length > 0);
+  const greeting = checkText(parsed.greeting, "the greeting", MAX_GREETING, byOutcome(night, "merged").length > 0);
   const sentences = (parsed.rejected ?? {}) as Record<string, unknown>;
   const refs = rejectedByRef(night);
   if (Object.keys(sentences).some((ref) => !refs.has(ref))) throw new Error("it describes an issue that was not rejected");
@@ -102,5 +104,5 @@ export function checkWording(reply: string, night: NightState): Wording {
   for (const [ref, state] of refs) {
     rejected[state.issue.key] = checkText(sentences[ref], `the sentence for ${ref}`, MAX_SENTENCE, state.mergeSha !== null);
   }
-  return { intro, rejected };
+  return { greeting, rejected };
 }

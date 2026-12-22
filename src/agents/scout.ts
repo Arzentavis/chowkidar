@@ -26,6 +26,17 @@ export async function scout(deps: Pick<Deps, "config" | "sonar" | "memory">, opt
     .slice(0, Math.max(0, options.room ?? limits.maxIssuesPerNight));
 }
 
+/** For the report: how many open issues are still there for another night. Without an answer the night still ends normally. */
+export async function countEligible(deps: Deps): Promise<number | null> {
+  try {
+    return (await scout(deps, { room: Number.POSITIVE_INFINITY })).length;
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    deps.log.write("night", "scout", `the issues that are still open could not be counted: ${reason}`);
+    return null;
+  }
+}
+
 /** One poll of SonarQube. A repeat after a kill finds what is queued already and adds only what is missing. */
 export async function pollSonar(context: NightContext): Promise<ToolReply> {
   const { deps, book, desk } = context;

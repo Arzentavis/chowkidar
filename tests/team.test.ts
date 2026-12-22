@@ -57,10 +57,11 @@ describe("the Omega team", () => {
 
 describe("a kill inside each agent", () => {
   const cases: { agent: string; hangAt: Scenario["hangAt"]; effect: Effect["type"]; repeated: Partial<Record<Effect["type"], number>> }[] = [
-    { agent: "Scout", hangAt: "poll", effect: "poll", repeated: { poll: 2 } },
-    { agent: "Fixer", hangAt: "worker", effect: "worker", repeated: { worker: 2, workspace: 2 } },
-    { agent: "Verifier", hangAt: "after_merge", effect: "merged", repeated: {} },
-    { agent: "Reporter", hangAt: "writer", effect: "writer", repeated: { writer: 2 } }
+    // SonarQube is also asked once at the end of a night, to count what is still open. That is the last "poll" here.
+    { agent: "Scout", hangAt: "poll", effect: "poll", repeated: { poll: 3 } },
+    { agent: "Fixer", hangAt: "worker", effect: "worker", repeated: { poll: 2, worker: 2, workspace: 2 } },
+    { agent: "Verifier", hangAt: "after_merge", effect: "merged", repeated: { poll: 2 } },
+    { agent: "Reporter", hangAt: "writer", effect: "writer", repeated: { poll: 3, writer: 2 } }
   ];
   for (const { agent, hangAt, effect, repeated } of cases) {
     it(`${agent}: only the work that was cut off runs again, and nothing is merged twice`, async (t) => {
@@ -84,7 +85,7 @@ describe("the report's wording", () => {
   };
 
   it("adds the model's words and keeps the counts and the original reason", async (t) => {
-    const world = await play(t, '{"intro":"A quiet night.","rejected":{"item1":"SonarQube was not happy with it."}}');
+    const world = await play(t, '{"greeting":"A quiet night.","rejected":{"item1":"SonarQube was not happy with it."}}');
     assert.match(report(world), /A quiet night\./);
     assert.match(report(world), /\| 1 \| 0 \| 1 \|/);
     assert.match(report(world), /quality gate is ERROR\n {2}- In plain words: SonarQube was not happy with it\./);
@@ -92,8 +93,8 @@ describe("the report's wording", () => {
 
   it("falls back to the plain report when the model is down or states a false fact", async (t) => {
     const plain = report(await play(t, undefined));
-    const world = await play(t, '{"intro":"Everything was merged.","rejected":{"item1":"It was slow."}}');
+    const world = await play(t, '{"greeting":"Everything was merged.","rejected":{"item1":"It was slow."}}');
     assert.equal(report(world), plain);
-    assert.equal(logLines(world).some((line) => line.includes("reporter: the model's wording was not used: the intro talks about a merge")), true);
+    assert.equal(logLines(world).some((line) => line.includes("reporter: the model's wording was not used: the greeting talks about a merge")), true);
   });
 });

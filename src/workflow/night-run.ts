@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { saveReport } from "../agents/reporter.ts";
+import { countEligible } from "../agents/scout.ts";
 import { NightQueue } from "../night/queue.ts";
 import { NIGHT_FILE, NightBook, loadNight, type NightState } from "../night/state.ts";
 import { workNight } from "../night/watch.ts";
@@ -64,7 +65,7 @@ function newNight(runId: string, now: Date, until: Date | null): NightState {
 export async function runNight(plan: Plan, deps: Deps, runsDir: string, until: Date | null = null): Promise<NightState> {
   const runDir = path.join(runsDir, plan.runId);
   const night = loadNight(runsDir, plan.runId) ?? newNight(plan.runId, deps.now(), until);
-  Object.assign(night, { status: "running", stopReason: null, endedAt: null } satisfies Partial<NightState>);
+  Object.assign(night, { status: "running", stopReason: null, endedAt: null, eligibleOpen: undefined } satisfies Partial<NightState>);
   const book = new NightBook(runDir, night);
   book.save();
 
@@ -73,6 +74,7 @@ export async function runNight(plan: Plan, deps: Deps, runsDir: string, until: D
   await workNight({ deps, book, desk: queue }, queue);
 
   night.endedAt = deps.now().toISOString();
+  night.eligibleOpen = await countEligible(deps);
   book.save();
   if (!(await queue.runReport())) saveReport({ book });
   // Last, so a night that is killed before its report is written still counts as unfinished.

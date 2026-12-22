@@ -19,13 +19,13 @@ const rejected: Partial<IssueState> = {
   outcome: "rejected",
   rejection: { step: "verifier_tests", reasons: [{ text: "Tests failed: exit code 1", retryable: false }] }
 };
-const reply = (intro: unknown, item1?: unknown): string => JSON.stringify({ intro, rejected: item1 === undefined ? {} : { item1 } });
+const reply = (greeting: unknown, item1?: unknown): string => JSON.stringify({ greeting, rejected: item1 === undefined ? {} : { item1 } });
 
 describe("checkWording", () => {
   it("accepts plain sentences, also inside a code fence, and files them by issue", () => {
     const text = `\`\`\`json\n${reply("The night went fine.", "The tests did not pass.")}\n\`\`\``;
     assert.deepEqual(checkWording(text, night(rejected)), {
-      intro: "The night went fine.",
+      greeting: "The night went fine.",
       rejected: { [testIssue(1).key]: "The tests did not pass." }
     });
   });
@@ -44,7 +44,7 @@ describe("checkWording", () => {
     ["no text", " ", /missing/]
   ];
   for (const [name, text, problem] of bad) {
-    it(`refuses ${name}, in the intro and in a reason`, () => {
+    it(`refuses ${name}, in the greeting and in a reason`, () => {
       assert.throws(() => checkWording(reply(text, "The tests did not pass."), night(rejected)), problem);
       assert.throws(() => checkWording(reply("A quiet night.", text), night(rejected)), problem);
     });
@@ -57,7 +57,7 @@ describe("checkWording", () => {
   });
 
   it("allows the word merged when something was merged", () => {
-    assert.equal(checkWording(reply("A fix was merged."), night({ outcome: "merged" })).intro, "A fix was merged.");
+    assert.equal(checkWording(reply("A fix was merged."), night({ outcome: "merged" })).greeting, "A fix was merged.");
   });
 });
 

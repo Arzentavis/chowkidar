@@ -24,6 +24,8 @@ export interface NightState {
   until?: string | null;
   polls?: number;
   lastPollAt?: string | null;
+  /** Open issues that Scout would still queue, counted when the night ended. Null when SonarQube could not be asked. */
+  eligibleOpen?: number | null;
 }
 
 export const NIGHT_FILE = "night.json";
