@@ -140,7 +140,7 @@ powershell -ExecutionPolicy Bypass -File scripts\register-task.ps1 -At 23:00 -Ho
 
 | Setting | Meaning |
 | --- | --- |
-| `rules.allow` | The only rules Scout may queue. The defaults are low-risk TypeScript and JavaScript rules. |
+| `rules.allow` | The only rules Scout may queue. The defaults are low-risk TypeScript, JavaScript and CSS rules. |
 | `target.path` | The clone of the target repo. It must be in the same parent folder as Chowkidar, or deeper. |
 | `commands.setup`, `commands.test` | How to install and test the target repo. `setup` is optional. Each is one program with its arguments: there is no shell, so `&&`, `\|` and `>` are refused. On Windows, tools that are `.cmd` files must be run through `npm` or `npx`. |
 | `sonar.organization`, `sonar.projectKey` | The SonarQube Cloud project of the target. `organization` is optional. |
