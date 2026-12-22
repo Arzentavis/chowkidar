@@ -1,0 +1,143 @@
+{
+  "runId": "2026-12-22-3",
+  "startedAt": "2026-12-22T14:22:17.783Z",
+  "endedAt": "2026-12-22T14:27:30.720Z",
+  "status": "finished",
+  "stopReason": null,
+  "queue": [
+    {
+      "issue": {
+        "key": "AaKdgRZ-NO9n1_zxhwTP",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "file": "examples/resource/index.js",
+        "line": 23
+      },
+      "result": {
+        "runId": "2026-12-22-3",
+        "issue": {
+          "key": "AaKdgRZ-NO9n1_zxhwTP",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.parseInt` over `parseInt`.",
+          "file": "examples/resource/index.js",
+          "line": 23
+        },
+        "baseSha": "6754663a73105d67f88e636c6f5adf7f61d76fb8",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwTP-2",
+        "branch": "chowkidar/S7773-1_zxhwTP-2",
+        "fixSummary": "tirion exited with code 1:  and 1,190 output tokens, $0.12, session sess_c1d70b78f7bfcdba\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npx --no-install mocha --require test/support/env --reporter dot test/acceptance/resource.js && npx --no-install eslint examples/resource/index.js` still fails, continue it in the session with `tirion --resume sess_c1d70b78f7bfcdba`",
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": {
+          "step": "fixer_fix",
+          "reasons": [
+            {
+              "text": "tirion exited with code 1:  and 1,190 output tokens, $0.12, session sess_c1d70b78f7bfcdba\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npx --no-install mocha --require test/support/env --reporter dot test/acceptance/resource.js && npx --no-install eslint examples/resource/index.js` still fails, continue it in the session with `tirion --resume sess_c1d70b78f7bfcdba`",
+              "retryable": true
+            }
+          ]
+        },
+        "skipped": null,
+        "revert": null,
+        "outcome": "rejected"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T14:22:18.582Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRYgNO9n1_zxhwTF",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "file": "lib/response.js",
+        "line": 768
+      },
+      "result": {
+        "runId": "2026-12-22-3",
+        "issue": {
+          "key": "AaKdgRYgNO9n1_zxhwTF",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.isNaN` over `isNaN`.",
+          "file": "lib/response.js",
+          "line": 768
+        },
+        "baseSha": "6754663a73105d67f88e636c6f5adf7f61d76fb8",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwTF-1",
+        "branch": "chowkidar/S7773-1_zxhwTF-1",
+        "fixSummary": "On line 768 of `lib/response.js`, I replaced `isNaN(maxAge)` with `Number.isNaN(maxAge)`. Behaviour is the same because `maxAge` comes from `opts.maxAge - 0`, so it is always a number by then. The cookie tests (`res.cookie` and `res.clearCookie`, 23 passing) and ESLint on that file pass; I did not run the full test suite or a SonarQube scan.",
+        "headSha": "1e1cc9ead01befc3bf1d4dd58077644c11a68940",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:10440) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 5,
+        "prUrl": "https://github.com/Arzentavis/express/pull/5",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "1e1cc9ead01befc3bf1d4dd58077644c11a68940",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "5f6e3828678dee520884d4e7b71f254cf7a0505c",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T14:23:50.440Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRYINO9n1_zxhwTE",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+        "file": "lib/utils.js",
+        "line": 111
+      },
+      "result": {
+        "runId": "2026-12-22-3",
+        "issue": {
+          "key": "AaKdgRYINO9n1_zxhwTE",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+          "file": "lib/utils.js",
+          "line": 111
+        },
+        "baseSha": "5f6e3828678dee520884d4e7b71f254cf7a0505c",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwTE-1",
+        "branch": "chowkidar/S7773-1_zxhwTE-1",
+        "fixSummary": "tirion exited with code 1: d; ctrl+c stops waiting and closes the session\ntirion: incomplete after 54s, 7 tool calls, 2 failed, 1 file, claude-opus-5-6, 96,177 input and 1,149 output tokens, $0.12, session sess_5e10929eab36d664\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npm test` still fails, continue it in the session with `tirion --resume sess_5e10929eab36d664`",
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": {
+          "step": "fixer_fix",
+          "reasons": [
+            {
+              "text": "tirion exited with code 1: d; ctrl+c stops waiting and closes the session\ntirion: incomplete after 54s, 7 tool calls, 2 failed, 1 file, claude-opus-5-6, 96,177 input and 1,149 output tokens, $0.12, session sess_5e10929eab36d664\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npm test` still fails, continue it in the session with `tirion --resume sess_5e10929eab36d664`",
+              "retryable": true
+            }
+          ]
+        },
+        "skipped": null,
+        "revert": null,
+        "outcome": "rejected"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T14:26:13.764Z"
+    }
+  ],
+  "until": null,
+  "polls": 1,
+  "lastPollAt": "2026-12-22T14:22:18.429Z"
+}

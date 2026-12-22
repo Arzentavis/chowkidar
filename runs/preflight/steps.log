@@ -1,0 +1,4 @@
+2026-12-22T13:45:26.525Z [night] chowkidar: preflight tools: git and tirion 0.6.0.998+810b44006d6a are ready
+2026-12-22T13:45:28.178Z [night] chowkidar: preflight sonar: main is analysed and up to date
+2026-12-22T13:45:52.797Z [night] chowkidar: preflight tests: main passes its tests
+2026-12-22T13:45:58.717Z [night] chowkidar: preflight worker: tirion is signed in and answering

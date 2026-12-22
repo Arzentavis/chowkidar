@@ -1,0 +1,141 @@
+{
+  "runId": "2026-12-22-2",
+  "startedAt": "2026-12-22T14:06:24.154Z",
+  "endedAt": "2026-12-22T14:17:47.988Z",
+  "status": "finished",
+  "stopReason": null,
+  "queue": [
+    {
+      "issue": {
+        "key": "AaKdgRaSNO9n1_zxhwTR",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "file": "examples/params/index.js",
+        "line": 25
+      },
+      "result": {
+        "runId": "2026-12-22-2",
+        "issue": {
+          "key": "AaKdgRaSNO9n1_zxhwTR",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.isNaN` over `isNaN`.",
+          "file": "examples/params/index.js",
+          "line": 25
+        },
+        "baseSha": "7ab735997b9ff9e03aeab446b7448aceda1e0e17",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwTR-2",
+        "branch": "chowkidar/S7773-1_zxhwTR-2",
+        "fixSummary": "I changed `isNaN(...)` to `Number.isNaN(...)` on line 25 of `examples/params/index.js` and touched nothing else. Behaviour is the same because the value checked always comes from `Number.parseInt`, so it is already a number; the 5 tests in `test/acceptance/params.js` and ESLint on the file pass, but I did not run the full test suite or a SonarQube scan.",
+        "headSha": "8bd12db5cb8bd8e8e49fe652b8e5587d60c1197a",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (5s)\n\n\n(node:58768) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 2,
+        "prUrl": "https://github.com/Arzentavis/express/pull/2",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "8bd12db5cb8bd8e8e49fe652b8e5587d60c1197a",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "c7e6caad204f1eaac92c9a9be7e5b20678a35bf8",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T14:06:24.944Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRZ-NO9n1_zxhwTN",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "file": "examples/resource/index.js",
+        "line": 16
+      },
+      "result": {
+        "runId": "2026-12-22-2",
+        "issue": {
+          "key": "AaKdgRZ-NO9n1_zxhwTN",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.parseInt` over `parseInt`.",
+          "file": "examples/resource/index.js",
+          "line": 16
+        },
+        "baseSha": "c7e6caad204f1eaac92c9a9be7e5b20678a35bf8",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwTN-1",
+        "branch": "chowkidar/S7773-1_zxhwTN-1",
+        "fixSummary": "On line 16 of `examples/resource/index.js`, I changed `parseInt(req.params.a, 10)` to `Number.parseInt(req.params.a, 10)`; it's the same function, so behaviour doesn't change. ESLint on that file and its 8 acceptance tests pass (I didn't run the full test suite or SonarQube), and I left the other `parseInt` calls on lines 17 and 23 alone, as you asked for only this one issue.",
+        "headSha": "825fdc371689c79ee96dd4dcb4623140f3734844",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:50616) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 3,
+        "prUrl": "https://github.com/Arzentavis/express/pull/3",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "825fdc371689c79ee96dd4dcb4623140f3734844",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "1a00d40291aadde152def964441ec9cce138731f",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T14:12:33.432Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRZ-NO9n1_zxhwTO",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "file": "examples/resource/index.js",
+        "line": 17
+      },
+      "result": {
+        "runId": "2026-12-22-2",
+        "issue": {
+          "key": "AaKdgRZ-NO9n1_zxhwTO",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.parseInt` over `parseInt`.",
+          "file": "examples/resource/index.js",
+          "line": 17
+        },
+        "baseSha": "1a00d40291aadde152def964441ec9cce138731f",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwTO-1",
+        "branch": "chowkidar/S7773-1_zxhwTO-1",
+        "fixSummary": "On line 17 of `examples/resource/index.js` I changed `parseInt(req.params.b, 10)` to `Number.parseInt(req.params.b, 10)`; both names refer to the same function, so behaviour is the same. ESLint passes on the file and all 8 tests in `test/acceptance/resource.js` pass; I didn't run the full test suite or a SonarQube scan.",
+        "headSha": "d26a02d512fc27b393c8da06b3bacf05ffe90e95",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (6s)\n\n\n(node:57556) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 4,
+        "prUrl": "https://github.com/Arzentavis/express/pull/4",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "d26a02d512fc27b393c8da06b3bacf05ffe90e95",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "6754663a73105d67f88e636c6f5adf7f61d76fb8",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T14:15:19.718Z"
+    }
+  ],
+  "until": null,
+  "polls": 1,
+  "lastPollAt": "2026-12-22T14:06:24.829Z"
+}

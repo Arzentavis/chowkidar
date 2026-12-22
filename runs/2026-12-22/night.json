@@ -1,0 +1,55 @@
+{
+  "runId": "2026-12-22",
+  "startedAt": "2026-12-22T13:47:35.051Z",
+  "endedAt": "2026-12-22T13:49:58.990Z",
+  "status": "finished",
+  "stopReason": null,
+  "queue": [
+    {
+      "issue": {
+        "key": "AaKdgRaSNO9n1_zxhwTQ",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "file": "examples/params/index.js",
+        "line": 24
+      },
+      "result": {
+        "runId": "2026-12-22",
+        "issue": {
+          "key": "AaKdgRaSNO9n1_zxhwTQ",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.parseInt` over `parseInt`.",
+          "file": "examples/params/index.js",
+          "line": 24
+        },
+        "baseSha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwTQ-1",
+        "branch": "chowkidar/S7773-1_zxhwTQ-1",
+        "fixSummary": "On line 24 of `examples/params/index.js`, I changed `parseInt(num, 10)` to `Number.parseInt(num, 10)`. It's the same function, so behaviour is unchanged. ESLint on that file and its five acceptance tests pass; I didn't run the full test suite or a SonarQube scan.",
+        "headSha": "ddfab8347bc686743a9ae35e2921d173fb0a988a",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:1140) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 1,
+        "prUrl": "https://github.com/Arzentavis/express/pull/1",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "ddfab8347bc686743a9ae35e2921d173fb0a988a",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "7ab735997b9ff9e03aeab446b7448aceda1e0e17",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T13:47:35.714Z"
+    }
+  ],
+  "until": null,
+  "polls": 1,
+  "lastPollAt": "2026-12-22T13:47:35.615Z"
+}
