@@ -1,0 +1,98 @@
+{
+  "runId": "2026-12-22-4",
+  "startedAt": "2026-12-22T14:40:47.402Z",
+  "endedAt": "2026-12-22T14:45:54.475Z",
+  "status": "finished",
+  "stopReason": null,
+  "queue": [
+    {
+      "issue": {
+        "key": "AaKdgRZ-NO9n1_zxhwTP",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "file": "examples/resource/index.js",
+        "line": 23
+      },
+      "result": {
+        "runId": "2026-12-22-4",
+        "issue": {
+          "key": "AaKdgRZ-NO9n1_zxhwTP",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.parseInt` over `parseInt`.",
+          "file": "examples/resource/index.js",
+          "line": 23
+        },
+        "baseSha": "5f6e3828678dee520884d4e7b71f254cf7a0505c",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwTP-2",
+        "branch": "chowkidar/S7773-1_zxhwTP-2",
+        "fixSummary": "On line 23 of `examples/resource/index.js`, I changed `parseInt(req.params.id, 10)` to `Number.parseInt(req.params.id, 10)`. Both names refer to the same function, so behaviour is unchanged. As you asked, I didn't run any tests or lint.",
+        "headSha": "bf2a12e27592011508d9092e4914a49a5511393d",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (7s)\n\n\n(node:51964) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 6,
+        "prUrl": "https://github.com/Arzentavis/express/pull/6",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "bf2a12e27592011508d9092e4914a49a5511393d",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "f3149bee56c185f956e8d64c67a70ef6d2521ae3",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T14:40:48.390Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRYINO9n1_zxhwTE",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+        "file": "lib/utils.js",
+        "line": 111
+      },
+      "result": {
+        "runId": "2026-12-22-4",
+        "issue": {
+          "key": "AaKdgRYINO9n1_zxhwTE",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+          "file": "lib/utils.js",
+          "line": 111
+        },
+        "baseSha": "f3149bee56c185f956e8d64c67a70ef6d2521ae3",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwTE-1",
+        "branch": "chowkidar/S7773-1_zxhwTE-1",
+        "fixSummary": "In `lib/utils.js` line 111, I replaced `parseFloat(value)` with `Number.parseFloat(value)` in `acceptParams`. The two are the same function, so behaviour is unchanged, and the project's minimum Node version (18) supports it. As you asked, I didn't run any tests or lint.",
+        "headSha": "afff3f204cdb0a6a03090669041462a915ecae04",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:59660) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 7,
+        "prUrl": "https://github.com/Arzentavis/express/pull/7",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "afff3f204cdb0a6a03090669041462a915ecae04",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "3ef2c49430e06225867be3e8111497a5effc8b0d",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T14:43:30.151Z"
+    }
+  ],
+  "until": null,
+  "polls": 1,
+  "lastPollAt": "2026-12-22T14:40:48.080Z"
+}
