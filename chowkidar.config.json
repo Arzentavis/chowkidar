@@ -1,14 +1,15 @@
 {
   "target": {
-    "path": "../your-target-repo",
-    "mainBranch": "main"
+    "path": "../express",
+    "mainBranch": "master"
   },
   "github": {
-    "repository": "your-org/your-target-repo"
+    "repository": "Arzentavis/express"
   },
   "sonar": {
     "baseUrl": "https://sonarcloud.io",
-    "projectKey": "your-org_your-target-repo",
+    "organization": "arzentavis",
+    "projectKey": "Arzentavis_express",
     "analysisTimeoutMinutes": 30,
     "pollSeconds": 20
   },
@@ -21,17 +22,21 @@
       "typescript:S3626",
       "typescript:S3863",
       "typescript:S7772",
+      "typescript:S7773",
+      "typescript:S2871",
       "javascript:S1116",
       "javascript:S1125",
       "javascript:S1128",
       "javascript:S1488",
       "javascript:S3626",
       "javascript:S3863",
-      "javascript:S7772"
+      "javascript:S7772",
+      "javascript:S7773",
+      "javascript:S2871"
     ]
   },
   "commands": {
-    "setup": "npm ci",
+    "setup": "npm install",
     "test": "npm test",
     "timeoutMinutes": 20
   },
@@ -40,17 +45,34 @@
     "timeoutMinutes": 15,
     "maxModelRequests": 40
   },
+  "watch": {
+    "pollMinutes": 15
+  },
+  "report": {
+    "useModel": true
+  },
   "limits": {
-    "maxIssuesPerNight": 10,
+    "maxIssuesPerNight": 1,
     "maxFilesChanged": 3,
     "maxLinesChanged": 80,
     "stopAfterConsecutiveRejections": 3,
+    "mechanicalRules": [
+      "javascript:S7773",
+      "javascript:S2871",
+      "typescript:S7773",
+      "typescript:S2871"
+    ],
+    "mechanicalPaths": [
+      "**/test/**",
+      "**/examples/**"
+    ],
     "protectedPaths": [
       "**/*.test.*",
       "**/*.spec.*",
       "**/test/**",
       "**/tests/**",
       "**/__tests__/**",
+      "**/examples/**",
       ".github/**",
       "**/package.json",
       "**/package-lock.json",

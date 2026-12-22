@@ -43,9 +43,11 @@ const OPEN_STATUSES = "OPEN,CONFIRMED";
 export class SonarClient implements SonarApi {
   private readonly http: JsonClient;
   private readonly projectKey: string;
+  private readonly organization: string | null;
 
-  constructor(options: { baseUrl: string; projectKey: string; token: string; fetch?: Fetch }) {
+  constructor(options: { baseUrl: string; organization?: string | null; projectKey: string; token: string; fetch?: Fetch }) {
     this.projectKey = options.projectKey;
+    this.organization = options.organization ?? null;
     this.http = new JsonClient({
       baseUrl: options.baseUrl,
       headers: { authorization: `Bearer ${options.token}` },
@@ -103,7 +105,8 @@ export class SonarClient implements SonarApi {
   }
 
   private search(query: Record<string, string>): Promise<IssuePage> {
-    return this.http.get<IssuePage>("/api/issues/search", { componentKeys: this.projectKey, ...query });
+    const scope: Record<string, string> = this.organization === null ? {} : { organization: this.organization };
+    return this.http.get<IssuePage>("/api/issues/search", { ...scope, componentKeys: this.projectKey, ...query });
   }
 
   private toIssue(issue: ApiIssue): QueuedIssue {

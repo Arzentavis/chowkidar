@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { CommandChecks } from "../src/checks.ts";
@@ -43,6 +44,14 @@ describe("SonarClient", () => {
     assert.deepEqual(found.map(({ key, file, line }) => [key, file, line]), [["K1", "src/a.ts", 4], ["K2", "src/a.ts", null]]);
     assert.equal(calls[1]?.url.searchParams.get("p"), "2");
     assert.equal(calls[0]?.url.searchParams.get("issueStatuses"), "OPEN,CONFIRMED");
+  });
+
+  it("names the organisation when there is one", async () => {
+    const { fetch, calls } = fakeFetch([200, { paging: { total: 0 }, issues: [] }]);
+    const options = { baseUrl: "https://sonarcloud.io", organization: "org", projectKey: "org_app", token: "t", fetch };
+    await new SonarClient(options).issue("K1");
+    assert.equal(calls[0]?.url.searchParams.get("organization"), "org");
+    assert.equal(calls[0]?.url.searchParams.get("componentKeys"), "org_app");
   });
 
   it("reads one issue's status, and null for an unknown issue", async () => {
@@ -154,7 +163,7 @@ describe("tirion", () => {
 });
 
 describe("CommandChecks", () => {
-  const checks = (test: string, setup: string | null = null, timeoutMs = 20_000) => new CommandChecks({ setup, test, timeoutMs });
+  const checks = (test: string, setup: string | null = null, timeoutMs = 20_000) => new CommandChecks({ setup, test, timeoutMs }, tmpdir());
 
   it("reports a pass, a failure and a timeout", async (t) => {
     const dir = tempDir(t);
@@ -162,8 +171,10 @@ describe("CommandChecks", () => {
     const failed = await checks("node -e \"console.log('boom'); process.exit(3)\"").test(dir);
     assert.equal(failed.passed, false);
     assert.match(failed.summary, /exit code 3\nboom/);
-    // The node process is a grandchild, behind the shell. The test only ends if the whole tree is stopped.
-    const slow = await checks("node -e \"setInterval(() => {}, 1000)\"", null, 1500).test(dir);
+    // The second node process is a grandchild that holds the output open. The test only ends if the whole tree is stopped.
+    const idle = "setInterval(() => {}, 1000)";
+    const parent = `require('node:child_process').spawn(process.execPath, ['-e', '${idle}'], { stdio: 'inherit' })`;
+    const slow = await checks(`node -e "${parent}"`, null, 1500).test(dir);
     assert.match(slow.summary, /out of time/);
   });
 
