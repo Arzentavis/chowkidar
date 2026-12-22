@@ -145,10 +145,38 @@ describe("settings and secrets", () => {
 
 describe("tirion", () => {
   it("runs headless and refuses anything that would need approval", () => {
-    const args = tirionArgs({ timeoutSeconds: 900, maxModelRequests: 40 });
+    const args = tirionArgs({ model: null, effort: null, timeoutSeconds: 900, maxModelRequests: 40 });
+    assert.equal(args.includes("--build-base-model") || args.includes("--reasoning-effort"), false);
     assert.equal(args[args.indexOf("--prompt") + 1], "-");
     assert.equal(args[args.indexOf("--prompt-permission-mode") + 1], "fail-on-ask");
     assert.equal(args[args.indexOf("--timeout") + 1], "900");
+  });
+
+  it("passes on the model and effort from the config, and refuses values that are neither", () => {
+    const args = tirionArgs({ model: "claude-haiku-5-5", effort: "low", timeoutSeconds: 900, maxModelRequests: 40 });
+    assert.equal(args[args.indexOf("--build-base-model") + 1], "claude-haiku-5-5");
+    assert.equal(args[args.indexOf("--reasoning-effort") + 1], "low");
+    assert.throws(() => parseConfig({ fixer: { model: "--access full", effort: "tiny" } }, "."), (error: Error) =>
+      ["fixer.model must be", "fixer.effort must be"].every((part) => error.message.includes(part))
+    );
+  });
+
+  it("tells a used-up plan or a failing provider apart from a fix that did not work out", () => {
+    const failed = (stderr: string, exitCode = 1) => toWorkerResult({ exitCode, stdout: "", stderr, timedOut: false }, undefined);
+    // The words are from tirion's own documentation.
+    for (const line of [
+      "quota exhausted; resets in 2h 10m (11:40 PM)",
+      "Your Claude plan's limit is reached · try again once it resets",
+      "Your Claude plan's extra usage limit is reached · resets in 3h",
+      "Claude's service didn't take the request · try again in a moment (service at capacity)",
+      "The request to the provider failed"
+    ]) {
+      const result = failed(`tirion: starting\n${line}\nmore`);
+      assert.equal(result.status, "unavailable", line);
+      assert.equal(result.summary.includes(line), true, line);
+    }
+    assert.equal(failed("quota exhausted; resets in 2h", 143).status, "unavailable");
+    assert.equal(failed("warning: stopped early. The check `shell: npm test` still fails").status, "failed");
   });
 
   it("turns exit codes into results", () => {

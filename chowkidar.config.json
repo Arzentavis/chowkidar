@@ -44,6 +44,8 @@
   },
   "fixer": {
     "command": "tirion",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
     "timeoutMinutes": 15,
     "maxModelRequests": 40
   },

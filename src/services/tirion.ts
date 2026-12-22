@@ -30,6 +30,9 @@ export interface Writer {
 
 export interface TirionOptions {
   command: string;
+  /** The model and effort for fixes. Null leaves the choice to tirion's own settings. */
+  model: string | null;
+  effort: string | null;
   timeoutSeconds: number;
   maxModelRequests: number;
   sessionFile: string;
@@ -49,10 +52,22 @@ const PASSED_VARIABLES = [
 /** Tirion's exit codes: 75 means the provider was unreachable after retries, 143 that its --timeout expired. */
 const EXIT_UNREACHABLE = 75;
 const EXIT_TIMED_OUT = 143;
+/**
+ * What tirion's documentation says it prints when the plan's allowance is used up or the provider fails. It exits with 1
+ * then, the same code as for a fix that did not work out, so only the words tell the two apart.
+ */
+const PROVIDER_TROUBLE = new RegExp(
+  [
+    "quota exhausted", "out of quota", "limit is reached", "usage limit reached", "usage_limit_reached", "API usage limits",
+    "service didn.t take the request", "service at capacity", "The request to the provider failed",
+    "The provider.s reply stopped early", "Claude Code stopped before it answered", "gave up after \\d+ reconnect attempts"
+  ].join("|"),
+  "i"
+);
 /** Omega's own limit is a backstop. Tirion should stop first, because it cleans up the processes it started. */
 const BACKSTOP_MS = 60_000;
 
-export function tirionArgs(options: Pick<TirionOptions, "timeoutSeconds" | "maxModelRequests">): string[] {
+export function tirionArgs(options: Pick<TirionOptions, "model" | "effort" | "timeoutSeconds" | "maxModelRequests">): string[] {
   return [
     // "-" reads the task from stdin, which is where Omega writes it.
     "--prompt", "-",
@@ -60,7 +75,9 @@ export function tirionArgs(options: Pick<TirionOptions, "timeoutSeconds" | "maxM
     "--prompt-permission-mode", "fail-on-ask",
     "--no-subagents",
     "--timeout", String(options.timeoutSeconds),
-    "--max-model-requests", String(options.maxModelRequests)
+    "--max-model-requests", String(options.maxModelRequests),
+    ...(options.model === null ? [] : ["--build-base-model", options.model]),
+    ...(options.effort === null ? [] : ["--reasoning-effort", options.effort])
   ];
 }
 
@@ -142,6 +159,10 @@ export function toWorkerResult(
   if (result === undefined) return { status: "failed", summary: `tirion did not start: ${error ?? "unknown error"}` };
   if (result.exitCode === 0) return { status: "done", summary: cleanText(result.stdout).trim().slice(-1500) };
   if (result.exitCode === EXIT_UNREACHABLE) return { status: "unavailable", summary: "tirion could not reach its model provider" };
+  const trouble = cleanText(result.stderr).split("\n").findLast((line) => PROVIDER_TROUBLE.test(line));
+  if (trouble !== undefined && !result.timedOut) {
+    return { status: "unavailable", summary: `tirion's model provider is not available: ${trouble.trim().slice(0, 300)}` };
+  }
   if (result.timedOut) return { status: "killed", summary: "tirion ran out of time and had to be stopped" };
   if (result.exitCode === EXIT_TIMED_OUT) return { status: "failed", summary: "tirion ran out of time" };
   return { status: "failed", summary: `tirion exited with code ${result.exitCode}: ${cleanText(result.stderr).trim().slice(-500)}` };

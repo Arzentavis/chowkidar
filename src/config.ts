@@ -11,7 +11,7 @@ export interface Config {
   sonar: { baseUrl: string; organization: string | null; projectKey: string; analysisTimeoutMs: number; pollMs: number };
   rules: { allow: string[] };
   commands: { setup: string | null; test: string; timeoutMs: number };
-  fixer: { command: string; timeoutSeconds: number; maxModelRequests: number };
+  fixer: { command: string; model: string | null; effort: string | null; timeoutSeconds: number; maxModelRequests: number };
   watch: { pollMs: number };
   report: { useModel: boolean };
   limits: Limits;
@@ -105,6 +105,7 @@ class Reader {
 }
 
 const MINUTE = 60_000;
+const EFFORTS = ["off", "none", "minimal", "low", "medium", "high", "xhigh", "max"];
 
 /** `home` is Chowkidar's own folder. Relative paths in the config start there. */
 export function parseConfig(raw: unknown, home: string): Config {
@@ -140,6 +141,8 @@ export function parseConfig(raw: unknown, home: string): Config {
     },
     fixer: {
       command: read.text("fixer.command"),
+      model: read.optionalText("fixer.model"),
+      effort: read.optionalText("fixer.effort"),
       timeoutSeconds: read.positive("fixer.timeoutMinutes") * 60,
       maxModelRequests: read.positive("fixer.maxModelRequests")
     },
@@ -160,6 +163,12 @@ export function parseConfig(raw: unknown, home: string): Config {
   }
   if (!config.limits.mechanicalPaths.every((glob) => config.limits.protectedPaths.includes(glob))) {
     read.problems.push("limits.mechanicalPaths must be entries of limits.protectedPaths");
+  }
+  if (config.fixer.model !== null && !/^\w[\w./:-]*$/.test(config.fixer.model)) {
+    read.problems.push("fixer.model must be a model name such as claude-haiku-5-5");
+  }
+  if (config.fixer.effort !== null && !EFFORTS.includes(config.fixer.effort)) {
+    read.problems.push(`fixer.effort must be one of ${EFFORTS.join(", ")}`);
   }
   if (!config.sonar.baseUrl.startsWith("https://")) read.problems.push("sonar.baseUrl must start with https://");
   if (!/^\w[\w./-]*$/.test(config.target.mainBranch) || config.target.mainBranch.includes("..")) {
