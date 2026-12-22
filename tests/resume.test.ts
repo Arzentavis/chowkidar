@@ -24,12 +24,15 @@ describe("a killed process", () => {
     assert.equal(world.effects("pr_opened").length, 2);
   });
 
-  it("restarts a half-done fix in a fresh worktree", async (t) => {
+  it("restarts a half-done fix in a fresh worktree, reset to the clean base commit before tirion starts", async (t) => {
     const world = await killDuring(t, { issues: [testIssue(1)], hangAt: "worker" }, "worker");
     const night = await resume(world);
     assert.equal(night.queue[0]?.result?.outcome, "merged");
     assert.equal(night.queue[0].result.branch, "chowkidar/S1128-00000001-2");
     assert.equal(world.effects("worker").length, 2);
+    const fixing = world.effects().filter((effect) => effect.type === "reset" || effect.type === "worker");
+    assert.deepEqual(fixing.map((effect) => effect.type), ["reset", "worker", "reset", "worker"]);
+    assert.deepEqual(fixing[2], { type: "reset", worktree: "S1128-00000001-2", baseSha: "main-0" });
     assert.equal(world.effects("merged").length, 1);
   });
 });

@@ -155,8 +155,11 @@ describe("tirion", () => {
     const result = (exitCode: number, timedOut = false) => toWorkerResult({ exitCode, stdout: "out", stderr: "err", timedOut }, undefined);
     assert.deepEqual(result(0), { status: "done", summary: "out" });
     assert.equal(result(75).status, "unavailable");
+    assert.equal(result(143).status, "failed");
     assert.match(result(143).summary, /out of time/);
+    assert.equal(result(1, true).status, "killed");
     assert.match(result(1, true).summary, /out of time/);
+    assert.equal(result(1).status, "failed");
     assert.match(result(1).summary, /code 1: err/);
     assert.match(toWorkerResult(undefined, "ENOENT").summary, /ENOENT/);
   });

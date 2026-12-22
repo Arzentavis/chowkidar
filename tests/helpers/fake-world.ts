@@ -65,7 +65,7 @@ export interface Scenario {
 }
 
 export interface Effect {
-  type: "workspace" | "worker" | "push" | "pr_opened" | "pr_closed" | "merged" | "tests" | "poll" | "writer";
+  type: "workspace" | "reset" | "worker" | "push" | "pr_opened" | "pr_closed" | "merged" | "tests" | "poll" | "writer";
   [detail: string]: unknown;
 }
 
@@ -160,6 +160,10 @@ export class FakeWorld {
       const number = this.effects("workspace").filter((effect) => effect.name === name).length + 1;
       this.record({ type: "workspace", name });
       return Promise.resolve({ worktree: `${name}-${number}`, branch: `chowkidar/${name}-${number}` });
+    },
+    resetWorkspace: (worktree, baseSha) => {
+      this.record({ type: "reset", worktree, baseSha });
+      return Promise.resolve();
     },
     diff: (worktree) => {
       const issue = this.scenario.issues.find((item) => worktree.includes(item.key.slice(-8)));

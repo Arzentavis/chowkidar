@@ -47,7 +47,8 @@ describe("the Omega team", () => {
   });
 
   it("sends a rejected fix down the same path, so nothing goes unrecorded", async (t) => {
-    const world = new FakeWorld(tempDir(t), { issues: [testIssue(1)], worker: { status: "failed", summary: "gave up" } });
+    const diff = { files: [], linesChanged: 0, addedLines: [] };
+    const world = new FakeWorld(tempDir(t), { issues: [testIssue(1)], worker: { status: "failed", summary: "gave up" }, diff });
     const night = await run(world);
     assert.deepEqual(handoffs(logLines(world)), RELAY);
     assert.equal(night.queue[0]?.result?.outcome, "rejected");

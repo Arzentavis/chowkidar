@@ -12,7 +12,10 @@ import { cleanText } from "../log-text.ts";
 
 export type WorkerResult =
   | { status: "done"; summary: string }
+  /** Tirion ended with an error by itself. It may still have left a good change behind. */
   | { status: "failed"; summary: string }
+  /** Omega had to kill tirion. Something it started may still be writing, so whatever it left cannot be trusted. */
+  | { status: "killed"; summary: string }
   /** The provider could not be reached. Nothing is wrong with the issue, so the step is worth repeating. */
   | { status: "unavailable"; summary: string };
 
@@ -139,6 +142,7 @@ export function toWorkerResult(
   if (result === undefined) return { status: "failed", summary: `tirion did not start: ${error ?? "unknown error"}` };
   if (result.exitCode === 0) return { status: "done", summary: cleanText(result.stdout).trim().slice(-1500) };
   if (result.exitCode === EXIT_UNREACHABLE) return { status: "unavailable", summary: "tirion could not reach its model provider" };
-  if (result.timedOut || result.exitCode === EXIT_TIMED_OUT) return { status: "failed", summary: "tirion ran out of time" };
+  if (result.timedOut) return { status: "killed", summary: "tirion ran out of time and had to be stopped" };
+  if (result.exitCode === EXIT_TIMED_OUT) return { status: "failed", summary: "tirion ran out of time" };
   return { status: "failed", summary: `tirion exited with code ${result.exitCode}: ${cleanText(result.stderr).trim().slice(-500)}` };
 }

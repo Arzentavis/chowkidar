@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it, type TestContext } from "node:test";
+import { fixerTask } from "../src/agents/fixer.ts";
 import { newIssueState, type IssueState } from "../src/types.ts";
 import { runIssue } from "../src/workflow/issue-workflow.ts";
-import { FakeWorld, tempDir, testIssue, type Scenario } from "./helpers/fake-world.ts";
+import { FakeWorld, tempDir, testConfig, testIssue, type Scenario } from "./helpers/fake-world.ts";
 
 async function play(t: TestContext, scenario: Partial<Scenario>): Promise<{ world: FakeWorld; state: IssueState }> {
   const issue = testIssue(1);
@@ -74,10 +75,35 @@ describe("one issue, start to finish", () => {
     assert.equal(world.effects("worker").length, 0);
   });
 
-  it("rejects when tirion fails", async (t) => {
-    const { world, state } = await play(t, { worker: { status: "failed", summary: "tirion ran out of time" } });
-    assert.equal(state.outcome, "rejected");
+  it("rejects when tirion fails and leaves no change", async (t) => {
+    const diff = { files: [], linesChanged: 0, addedLines: [] };
+    const { world, state } = await play(t, { worker: { status: "failed", summary: "tirion ran out of time" }, diff });
+    assert.equal(state.rejection?.step, "fixer_fix");
+    assert.equal(state.rejection.reasons[0]?.retryable, true);
     assert.equal(world.effects("push").length, 0);
+  });
+
+  it("hands the change to the Verifier when tirion exits with an error but left one", async (t) => {
+    const worker = { status: "failed", summary: "tirion exited with code 1: the check `npm test` still fails" } as const;
+    const good = await play(t, { worker });
+    assert.equal(good.state.outcome, "merged");
+    assert.equal(good.world.effects("tests").length, 1);
+    assert.match(readFileSync(path.join(good.world.dir, "night", "steps.log"), "utf8"), /left a change, so the Verifier decides/);
+
+    const failing = await play(t, { worker, testsPass: false });
+    assert.equal(failing.state.rejection?.step, "verifier_tests");
+    const outOfScope = await play(t, { worker, diff: { files: ["src/file1.ts", "package.json"], linesChanged: 2, addedLines: [] } });
+    assert.equal(outOfScope.state.rejection?.step, "fixer_commit");
+  });
+
+  it("does not trust a change when tirion had to be killed", async (t) => {
+    const { world, state } = await play(t, { worker: { status: "killed", summary: "tirion had to be stopped" } });
+    assert.equal(state.rejection?.step, "fixer_fix");
+    assert.equal(world.effects("push").length, 0);
+  });
+
+  it("tells tirion to make the edit only, because testing is the Verifier's job", () => {
+    assert.match(fixerTask(testIssue(1), testConfig().limits), /Do not run tests, lint, builds or any other command/);
   });
 });
 

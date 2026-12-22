@@ -19,12 +19,21 @@ export async function fixerBase(state: IssueState, deps: Deps): Promise<IssueSta
 }
 
 export async function fixerFix(state: IssueState, deps: Deps): Promise<IssueState> {
-  const workspace = await deps.git.createWorkspace(must(state.baseSha, "baseSha"), workspaceName(state.issue));
+  const baseSha = must(state.baseSha, "baseSha");
+  const workspace = await deps.git.createWorkspace(baseSha, workspaceName(state.issue));
   await deps.checks.setup(workspace.worktree);
+  // Every attempt starts from the clean base commit, also after a kill, whatever setup or an earlier attempt left behind.
+  await deps.git.resetWorkspace(workspace.worktree, baseSha);
   const result = await deps.worker.run(fixerTask(state.issue, deps.config.limits), workspace.worktree);
   if (result.status === "unavailable") throw new Error(result.summary);
   const next = { ...state, ...workspace, fixSummary: result.summary };
-  return result.status === "done" ? next : reject(next, "fixer_fix", [{ text: result.summary, retryable: true }]);
+  if (result.status === "done") return next;
+  // An exit code says how tirion's session went, not whether the edit is good. The Verifier's rules and tests decide that.
+  if (result.status === "failed" && (await deps.git.diff(workspace.worktree, baseSha)).files.length > 0) {
+    deps.log.write(state.issue.key, "fixer", `fixer_fix: tirion left a change, so the Verifier decides, although ${result.summary}`);
+    return next;
+  }
+  return reject(next, "fixer_fix", [{ text: result.summary, retryable: true }]);
 }
 
 /** The general rules for every fix, and the strict one for files that are only open to mechanical edits. */
@@ -90,6 +99,8 @@ export function fixerTask(issue: QueuedIssue, limits: Limits): string {
     "- Do not hide the issue with NOSONAR, eslint-disable, @ts-ignore or anything similar.",
     ...scopeRules(issue, limits),
     "- Do not fix other issues, reformat other code or add files.",
+    "- Make the edit and nothing else. Do not run tests, lint, builds or any other command, not even to check the edit.",
+    "  The Verifier tests it afterwards.",
     "- Do not use the network. Do not commit, push or switch branches.",
     "- If you cannot fix it safely, change nothing and say why.",
     "",

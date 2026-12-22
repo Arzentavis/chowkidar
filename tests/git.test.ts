@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it, type TestContext } from "node:test";
 import { GitRepo } from "../src/services/git.ts";
@@ -61,6 +61,31 @@ describe("GitRepo", () => {
     execFileSync("git", ["commit", "--quiet", "-am", "by the worker"], { cwd: workspace.worktree });
     const head = await repo.commitAll(workspace, base, "by chowkidar");
     assert.equal(git("log", "--format=%s", `${base}..${head}`), "by chowkidar");
+  });
+
+  it("resets a half-done worktree to the clean base commit and keeps ignored files", async (t) => {
+    const { repo } = setup(t);
+    const base = await repo.fetchMain();
+    const { worktree } = await repo.createWorkspace(base, "fix");
+    const inTree = (...args: string[]): string => execFileSync("git", args, { cwd: worktree, encoding: "utf8" }).trim();
+    const exclude = inTree("rev-parse", "--path-format=absolute", "--git-path", "info/exclude");
+    writeFileSync(exclude, "node_modules/\n");
+    mkdirSync(path.join(worktree, "node_modules"));
+    writeFileSync(path.join(worktree, "node_modules", "kept.js"), "");
+    writeFileSync(path.join(worktree, "a.ts"), "committed by a killed worker\n");
+    inTree("commit", "--quiet", "-am", "half done");
+    writeFileSync(path.join(worktree, "a.ts"), "half an edit\n");
+    writeFileSync(path.join(worktree, "staged.ts"), "x\n");
+    inTree("add", "staged.ts");
+    mkdirSync(path.join(worktree, "new"));
+    writeFileSync(path.join(worktree, "new", "file.ts"), "x\n");
+
+    await repo.resetWorkspace(worktree, base);
+    assert.equal(inTree("rev-parse", "HEAD"), base);
+    assert.equal(inTree("status", "--porcelain"), "");
+    assert.equal(readFileSync(path.join(worktree, "a.ts"), "utf8"), "one\ntwo\n");
+    assert.equal(existsSync(path.join(worktree, "node_modules", "kept.js")), true);
+    assert.deepEqual((await repo.diff(worktree, base)).files, []);
   });
 
   it("never reuses a worktree, and removes one cleanly", async (t) => {

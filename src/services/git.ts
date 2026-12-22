@@ -18,6 +18,8 @@ export interface GitApi {
   fetchMain(): Promise<string>;
   /** Makes a branch in a new worktree. It never reuses a folder, because a killed worker may still be writing to the old one. */
   createWorkspace(baseSha: string, name: string): Promise<Workspace>;
+  /** Puts the worktree back to the base commit and removes new files. Ignored files, such as node_modules, stay. */
+  resetWorkspace(worktree: string, baseSha: string): Promise<void>;
   diff(worktree: string, baseSha: string): Promise<DiffEvidence>;
   /** One file in full, at the base commit and as it is staged now. */
   texts(worktree: string, baseSha: string, file: string): Promise<FileTexts>;
@@ -95,6 +97,11 @@ export class GitRepo implements GitApi {
       await this.git(repoPath, ["worktree", "add", "-b", branch, worktree, commit(baseSha)]);
       return { worktree, branch };
     }
+  }
+
+  async resetWorkspace(worktree: string, baseSha: string): Promise<void> {
+    await this.git(worktree, ["reset", "--hard", commit(baseSha)]);
+    await this.git(worktree, ["clean", "-fd"]);
   }
 
   async diff(worktree: string, baseSha: string): Promise<DiffEvidence> {
