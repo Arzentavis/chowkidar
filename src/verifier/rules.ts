@@ -62,12 +62,21 @@ export function matchesGlob(file: string, glob: string): boolean {
   return new RegExp(`^${pattern}$`, "i").test(file);
 }
 
-export function isProtected(file: string, limits: Pick<Limits, "protectedPaths">): boolean {
-  return limits.protectedPaths.some((glob) => matchesGlob(file, glob));
+type Protection = Pick<Limits, "protectedPaths" | "mechanicalRules" | "mechanicalPaths">;
+
+/** Without a rule, every protected path counts. A mechanical rule opens the mechanical paths, and only those. */
+export function isProtected(file: string, limits: Protection, rule?: string): boolean {
+  const opened = rule !== undefined && limits.mechanicalRules.includes(rule) ? limits.mechanicalPaths : [];
+  return limits.protectedPaths.some((glob) => !opened.includes(glob) && matchesGlob(file, glob));
+}
+
+/** Is the file protected, but open for this rule? Then only the rule's own edit is allowed in it. */
+export function isOpenedFor(file: string, limits: Protection, rule: string): boolean {
+  return isProtected(file, limits) && !isProtected(file, limits, rule);
 }
 
 /** Is the change small, in the right place, and a real fix? */
-export function checkDiff(diff: DiffEvidence, issueFile: string, limits: Limits): Verdict {
+export function checkDiff(diff: DiffEvidence, issueFile: string, limits: Limits, rule?: string): Verdict {
   if (diff.files.length === 0) return verdict([problem("The fixer changed nothing")]);
   const reasons: Reason[] = [];
   if (!diff.files.includes(issueFile)) reasons.push(problem(`The fix does not touch ${issueFile}, where the issue is`));
@@ -77,7 +86,7 @@ export function checkDiff(diff: DiffEvidence, issueFile: string, limits: Limits)
   if (diff.linesChanged > limits.maxLinesChanged) {
     reasons.push(problem(`The fix changes more than ${limits.maxLinesChanged} lines`));
   }
-  const protectedFiles = diff.files.filter((file) => isProtected(file, limits));
+  const protectedFiles = diff.files.filter((file) => isProtected(file, limits, rule));
   if (protectedFiles.length > 0) reasons.push(problem(`The fix changes protected files: ${protectedFiles.join(", ")}`));
   const hidden = SUPPRESSIONS.filter((marker) =>
     diff.addedLines.some((line) => line.toLowerCase().includes(marker.toLowerCase()))
