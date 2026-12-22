@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+runs/
+.scannerwork/
+.omega/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example

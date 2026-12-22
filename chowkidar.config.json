@@ -1,0 +1,67 @@
+{
+  "target": {
+    "path": "../your-target-repo",
+    "mainBranch": "main"
+  },
+  "github": {
+    "repository": "your-org/your-target-repo"
+  },
+  "sonar": {
+    "baseUrl": "https://sonarcloud.io",
+    "projectKey": "your-org_your-target-repo",
+    "analysisTimeoutMinutes": 30,
+    "pollSeconds": 20
+  },
+  "rules": {
+    "allow": [
+      "typescript:S1116",
+      "typescript:S1125",
+      "typescript:S1128",
+      "typescript:S1488",
+      "typescript:S3626",
+      "typescript:S3863",
+      "typescript:S7772",
+      "javascript:S1116",
+      "javascript:S1125",
+      "javascript:S1128",
+      "javascript:S1488",
+      "javascript:S3626",
+      "javascript:S3863",
+      "javascript:S7772"
+    ]
+  },
+  "commands": {
+    "setup": "npm ci",
+    "test": "npm test",
+    "timeoutMinutes": 20
+  },
+  "fixer": {
+    "command": "tirion",
+    "timeoutMinutes": 15,
+    "maxModelRequests": 40
+  },
+  "limits": {
+    "maxIssuesPerNight": 10,
+    "maxFilesChanged": 3,
+    "maxLinesChanged": 80,
+    "stopAfterConsecutiveRejections": 3,
+    "protectedPaths": [
+      "**/*.test.*",
+      "**/*.spec.*",
+      "**/test/**",
+      "**/tests/**",
+      "**/__tests__/**",
+      ".github/**",
+      "**/package.json",
+      "**/package-lock.json",
+      "**/pnpm-lock.yaml",
+      "**/yarn.lock",
+      "**/sonar-project.properties",
+      "**/.sonarcloud.properties",
+      "**/.env*",
+      "**/eslint.config.*",
+      "**/.eslintrc*",
+      "**/tsconfig*.json"
+    ]
+  }
+}
