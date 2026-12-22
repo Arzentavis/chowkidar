@@ -77,9 +77,8 @@ function scopeRules(issue: QueuedIssue, limits: Limits): string[] {
     return ["- Do not edit tests, dependencies, lock files, CI files or lint and SonarQube settings."];
   }
   return [
-    `- The only edit allowed is to ${describeEdit(kind)}.`,
+    ...describeEdit(kind),
     "- Keep every line where it is: add, remove, split or join none. Change nothing else on the line.",
-    "- Never delete, skip or rename a test, and never change an assertion or any text in quotes.",
     "- Do not edit any other file."
   ];
 }

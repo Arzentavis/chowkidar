@@ -1,5 +1,6 @@
 import type { Limits } from "../config.ts";
 import type { GateEvidence, Reason, TestEvidence, Verdict } from "../types.ts";
+import { isOnlyForMechanicalPaths } from "./mechanical.ts";
 
 /*
  * The Verifier's rules. Plain functions: no model, no network, no files.
@@ -66,6 +67,7 @@ type Protection = Pick<Limits, "protectedPaths" | "mechanicalRules" | "mechanica
 
 /** Without a rule, every protected path counts. A mechanical rule opens the mechanical paths, and only those. */
 export function isProtected(file: string, limits: Protection, rule?: string): boolean {
+  if (rule !== undefined && isOnlyForMechanicalPaths(rule) && !limits.mechanicalPaths.some((glob) => matchesGlob(file, glob))) return true;
   const opened = rule !== undefined && limits.mechanicalRules.includes(rule) ? limits.mechanicalPaths : [];
   return limits.protectedPaths.some((glob) => !opened.includes(glob) && matchesGlob(file, glob));
 }

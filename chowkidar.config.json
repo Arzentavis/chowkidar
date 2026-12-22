@@ -32,7 +32,9 @@
       "javascript:S3863",
       "javascript:S7772",
       "javascript:S7773",
-      "javascript:S2871"
+      "javascript:S2871",
+      "javascript:S5332",
+      "css:S4649"
     ]
   },
   "commands": {
@@ -52,7 +54,7 @@
     "useModel": true
   },
   "limits": {
-    "maxIssuesPerNight": 1,
+    "maxIssuesPerNight": 60,
     "maxFilesChanged": 3,
     "maxLinesChanged": 80,
     "stopAfterConsecutiveRejections": 3,
@@ -60,7 +62,9 @@
       "javascript:S7773",
       "javascript:S2871",
       "typescript:S7773",
-      "typescript:S2871"
+      "typescript:S2871",
+      "javascript:S5332",
+      "css:S4649"
     ],
     "mechanicalPaths": [
       "**/test/**",

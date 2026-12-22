@@ -11,6 +11,8 @@ import { FakeWorld, tempDir, testConfig, testIssue } from "./helpers/fake-world.
 
 const NUMBER = "javascript:S7773";
 const SORT = "javascript:S2871";
+const HTTPS = "javascript:S5332";
+const FONT = "css:S4649";
 const limits = testConfig().limits;
 
 /** The problems found when `from` becomes `to` in a test file. An empty text means the fix is allowed. */
@@ -42,7 +44,11 @@ describe("mechanical edits that are allowed", () => {
     [NUMBER, "  var x = parseFloat(a) + parseInt(b, 10);", "  var x = Number.parseFloat(a) + Number.parseInt(b, 10);"],
     [SORT, "  var keys = Object.keys(req.params).sort();", "  var keys = Object.keys(req.params).sort((a, b) => a.localeCompare(b));"],
     [SORT, "  var keys = Object.keys(o).sort();", "  var keys = Object.keys(o).sort(function (a, b) { return a.localeCompare(b); });"],
-    [SORT, "  var n = sizes.toSorted();", "  var n = sizes.toSorted((x, y) => x - y);"]
+    [SORT, "  var n = sizes.toSorted();", "  var n = sizes.toSorted((x, y) => x - y);"],
+    [HTTPS, "  res.location(new URL('http://google.com/')).end();", "  res.location(new URL('https://google.com/')).end();"],
+    [HTTPS, "  'HTTP://google.com\\\\@apple.com',", "  'HTTPS://google.com\\\\@apple.com',"],
+    [FONT, '  font: 14px "Helvetica Neue", Helvetica;', '  font: 14px "Helvetica Neue", Helvetica, sans-serif;'],
+    [FONT, "  font-family: Courier", "  font-family: Courier, monospace"]
   ];
   for (const [rule, from, to] of lines) it(to.trim(), () => assert.equal(problems(rule, from, to), ""));
 
@@ -126,6 +132,58 @@ describe("a fix in a test file", () => {
   });
 });
 
+describe("an address in a test", () => {
+  const before = [
+    "it('should redirect', function (done) {",
+    "  res.redirect('http://google.com');",
+    "  request(app).get('/').expect('Location', 'http://google.com', done)",
+    "})",
+    "it('should redirect again', function (done) {",
+    "  res.redirect('http://google.com');",
+    "})"
+  ].join("\n");
+  const good = before.replace("http:", "https:").replace("'http:", "'https:");
+
+  it("may become https where it goes in and where it is expected, in one test", () => {
+    assert.equal(good.split("https:").length, 3);
+    assert.equal(problems(HTTPS, before, good), "");
+  });
+
+  it("must not change in only one of those places", () => {
+    assert.match(problems(HTTPS, before, before.replace("http:", "https:")), /a\.js:2 changes an address in only one place/);
+    const expectation = before.replace("'Location', 'http:", "'Location', 'https:");
+    assert.match(problems(HTTPS, before, expectation), /a\.js:3 changes an address in only one place/);
+  });
+
+  it("must not change in any other way", () => {
+    for (const [from, to] of [
+      ["https://google.com", "https://example.com"], ["https://google.com", "wss://google.com"], ["'Location', ", ""], ["redirect'", "redirects'"]
+    ] as const) {
+      assert.notEqual(problems(HTTPS, before, good.replace(from, to)), "", to);
+    }
+    assert.match(problems(HTTPS, before, good.replace("res.redirect(", "res.location(")), /more than the rule asks for/);
+    assert.match(problems(HTTPS, "x('HTTP://a.com')", "x('https://a.com')"), /text in quotes/);
+    assert.match(problems(HTTPS, "x('https://a.com')", "x('http://a.com')"), /more than the rule asks for/);
+  });
+
+  it("is never touched outside test/ and examples/, where a new protocol could break a connection", () => {
+    assert.equal(isProtected("test/res.location.js", limits, HTTPS), false);
+    assert.equal(isProtected("lib/request.js", limits, HTTPS), true);
+    assert.equal(isProtected("lib/request.js", limits, NUMBER), false);
+    const diff = { files: ["test/a.js", "lib/request.js"], linesChanged: 2, addedLines: [] };
+    assert.match(checkDiff(diff, "test/a.js", limits, HTTPS).reasons[0]?.text ?? "", /protected files: lib\/request\.js$/);
+  });
+});
+
+describe("a font list", () => {
+  it("may only gain a generic family at its end", () => {
+    const from = "font: 14px Helvetica;";
+    for (const to of ["font: 16px Helvetica, sans-serif;", "font: 14px Arial, sans-serif;", "font: 14px Helvetica, Arial;", "font: 14px sans-serif, Helvetica;"]) {
+      assert.match(problems(FONT, from, to), /more than the rule asks for/, to);
+    }
+  });
+});
+
 describe("where the exception applies", () => {
   it("opens test/ and examples/ to the mechanical rules only", () => {
     for (const file of ["test/app.router.js", "examples/params/index.js", "test/acceptance/auth.js"]) {
@@ -155,6 +213,7 @@ describe("where the exception applies", () => {
     const queued = await scout(world.deps("n"));
     assert.deepEqual(queued.map((issue) => issue.rule), [NUMBER, SORT]);
     assert.match(fixerTask(testIssue(1, { rule: NUMBER, file: "test/a.js" }), limits), /only edit allowed is to put `Number\.`/);
+    assert.match(fixerTask(testIssue(1, { rule: HTTPS, file: "test/a.js" }), limits), /every other place in the same test/);
     assert.match(fixerTask(testIssue(1, { rule: NUMBER, file: "lib/a.js" }), limits), /Do not edit tests/);
   });
 });

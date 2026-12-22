@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pickFile, resolveInside } from "./safe-path.ts";
 import { splitCommand } from "./services/command-line.ts";
-import { mechanicalEdit } from "./verifier/mechanical.ts";
+import { MECHANICAL_RULES, mechanicalEdit } from "./verifier/mechanical.ts";
 
 export interface Config {
   /** allowedRoot is the folder that holds Chowkidar's own folder. The other two paths must be inside it. */
@@ -156,7 +156,7 @@ export function parseConfig(raw: unknown, home: string): Config {
     }
   };
   if (!config.limits.mechanicalRules.every((rule) => mechanicalEdit(rule) !== undefined)) {
-    read.problems.push("limits.mechanicalRules may only hold S7773 and S2871 for javascript and typescript");
+    read.problems.push(`limits.mechanicalRules may only hold ${MECHANICAL_RULES.join(", ")}`);
   }
   if (!config.limits.mechanicalPaths.every((glob) => config.limits.protectedPaths.includes(glob))) {
     read.problems.push("limits.mechanicalPaths must be entries of limits.protectedPaths");

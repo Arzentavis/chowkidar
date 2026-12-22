@@ -17,7 +17,7 @@ It is a team of four [Omega](https://github.com/future-agi/omega) agents:
 
 A fix is merged only if **all** of these hold:
 
-- It is small, touches the file with the issue, and leaves tests, examples, dependencies, CI and lint settings alone. Two mechanical rules are an [exception](#fixes-in-test-and-examples).
+- It is small, touches the file with the issue, and leaves tests, examples, dependencies, CI and lint settings alone. Four mechanical rules are an [exception](#fixes-in-test-and-examples).
 - It doesn't hide the issue with `NOSONAR`, `eslint-disable`, `@ts-ignore` or similar.
 - Your tests pass.
 - The pull request's quality gate is `OK` for exactly the commit that was tested, with no new issue of the same rule.
@@ -31,14 +31,18 @@ The issue is checked after the merge because pull request analysis only reports 
 
 ## Fixes in test/ and examples/
 
-These folders are protected, except for two rules whose fix is always the same small edit:
+These folders are protected, except for four rules whose fix is always the same small edit:
 
 | Rule | The only edit allowed |
 | --- | --- |
 | `S7773` | `Number.parseInt`, `Number.parseFloat`, `Number.isNaN` and `Number.NaN` instead of the global names |
 | `S2871` | A plain ascending compare function for `sort()` or `toSorted()` |
+| `S5332` | `https://` instead of `http://` in a sample address |
+| `css:S4649` | A generic family, such as `sans-serif`, at the end of a font list |
 
 The Verifier's rules compare the file before and after, line by line. Undoing the edit must give back the old file exactly, so a fix can't delete, skip, add or rewrite a test, or change an assertion or any quoted text. Inside an assertion, `isNaN` and `sort()` are left alone too, because there the result could differ.
+
+`S5332` is the one exception to that: the address is quoted text, and often an expected value. Only the `s` may be added, and it must be added everywhere that address appears in the same test, so what goes in and what is expected still match. This rule is never fixed outside these folders, because in shipped code a new protocol can break a connection.
 
 One case can't be seen this way: `Number.isNaN` doesn't convert its argument, so a result that is stored first and asserted later could change. Your tests still have to pass.
 
