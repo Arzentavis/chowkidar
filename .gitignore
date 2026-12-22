@@ -1,10 +1,16 @@
 node_modules/
 dist/
 coverage/
-runs/
 .scannerwork/
 .omega/
 *.log
+
+# Runs: everything is ignored except the three masked files that show what happened each night.
+runs/**
+!runs/**/
+!runs/**/steps.log
+!runs/**/report.md
+!runs/**/night.json
 
 # Secrets
 .env
