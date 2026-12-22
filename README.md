@@ -50,7 +50,15 @@ The rules and folders are set by `limits.mechanicalRules` and `limits.mechanical
 
 ## The morning report
 
-Code writes every count, list, link and reason from the facts in `night.json`. `tirion` may add a short intro and one plain sentence per rejected fix. Its text is dropped, and you get the plain report, if `tirion` is unavailable or the text contains a number, a counting word, a link, a path, a file or rule name, an unknown issue, or a merge that didn't happen.
+The report opens with a one-line greeting, the times in IST and UTC, and how many eligible issues are still open: those that Scout would queue on another night. Then come the counts and these lists:
+
+- **Needs you:** an unproven fix that is still on main, why the night stopped early, and issues that won't be tried again. It is always there, even when nothing needs you.
+- **Rejected** and **Reverted:** each fix with its reason in plain words. Long tool output is shortened.
+- **Merged**, **Skipped** and **Not finished**.
+
+A reverted fix counts as reverted, not as rejected, so tried = merged + rejected + reverted.
+
+Code writes every count, list, link and reason from the facts in `night.json`. `tirion` may word the greeting and add one plain sentence per rejected or reverted fix. Its text is dropped, and you get the plain report, if `tirion` is unavailable or the text contains a number, a counting word, a link, a path, a file or rule name, an unknown issue, or a merge that didn't happen.
 
 Those checks can't catch every misleading sentence, so the original reason always stays above the reworded one. Set `report.useModel` to `false` to never ask a model.
 
@@ -159,10 +167,12 @@ runs/
     queue.json               Omega's durable store: the night's jobs
     team/<issue>.json        the last agent that finished, for each issue
     checkpoints/<issue>.json the last step that finished, for each issue
-    tirion-sessions.json     what each tirion run printed
+    tirion-sessions.json     what each tirion run printed (Omega encrypts it)
 ```
 
 Git keeps only `steps.log`, `report.md` and `night.json`. Everything else in `runs/` is ignored, because it holds raw output. Chowkidar never commits these files itself.
+
+Timestamps in `steps.log` and `night.json` are in UTC, which the `Z` at the end stands for. IST is 5 hours 30 minutes ahead, so `22:15Z` is 03:45 IST the next day. The report shows both.
 
 Every line in `steps.log` names an agent. `chowkidar` stands for the program itself, for example during preflight:
 
