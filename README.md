@@ -2,19 +2,22 @@
 
 Chowkidar ("night watchman") fixes SonarQube Cloud issues in a GitHub repo while you sleep. Each fix gets its own pull request, and a report is waiting in the morning.
 
-It is a team of three agents built on [Omega](https://github.com/future-agi/omega):
+It is a team of four [Omega](https://github.com/future-agi/omega) agents:
 
-| Agent | What it does | Uses a model? |
-| --- | --- | --- |
-| **Scout** | Reads the open issues and queues those whose rule is on your allow-list | No |
-| **Fixer** | Makes a branch and runs `tirion --prompt` on one issue | Yes, through `tirion` |
-| **Verifier** | Runs the tests, checks the quality gate, then merges or rejects | No |
+| Agent | What it does | Hands off to | Uses an LLM? |
+| --- | --- | --- | --- |
+| **Scout** | Reads the open issues and queues those whose rule is on your allow-list | Fixer | No |
+| **Fixer** | Makes a branch and runs `tirion --prompt` on one issue | Verifier | Only `tirion`, to write the fix |
+| **Verifier** | Runs the tests, checks the quality gate, then merges or rejects | Reporter | No |
+| **Reporter** | Records each result and writes the morning report | – | Only `tirion`, to reword the report |
+
+**Code decides; an LLM only writes the fix and rewords the report.** Omega asks a model what each agent does next. Here that "model" is a small set of fixed rules in `src/team/rules-provider.ts`: call the agent's own tool, then hand off to the next agent. No LLM chooses a tool, a handoff or an outcome.
 
 ## What it will and won't do
 
 A fix is merged only if **all** of these hold:
 
-- It is small, touches the file with the issue, and leaves tests, dependencies, CI and lint settings alone.
+- It is small, touches the file with the issue, and leaves tests, examples, dependencies, CI and lint settings alone. Two mechanical rules are an [exception](#fixes-in-test-and-examples).
 - It doesn't hide the issue with `NOSONAR`, `eslint-disable`, `@ts-ignore` or similar.
 - Your tests pass.
 - The pull request's quality gate is `OK` for exactly the commit that was tested, with no new issue of the same rule.
@@ -25,6 +28,58 @@ After the merge, Chowkidar waits for SonarQube to analyse main and checks that t
 **Nothing is ever pushed to main directly.** Reverts go through a pull request too, under the same tests and gate. If a revert can't be merged, Chowkidar leaves its pull request open, stops for the night and lists it under "Needs you" in the report.
 
 The issue is checked after the merge because pull request analysis only reports *new* issues. It can't show that an old one was fixed.
+
+## Fixes in test/ and examples/
+
+These folders are protected, except for two rules whose fix is always the same small edit:
+
+| Rule | The only edit allowed |
+| --- | --- |
+| `S7773` | `Number.parseInt`, `Number.parseFloat`, `Number.isNaN` and `Number.NaN` instead of the global names |
+| `S2871` | A plain ascending compare function for `sort()` or `toSorted()` |
+
+The Verifier's rules compare the file before and after, line by line. Undoing the edit must give back the old file exactly, so a fix can't delete, skip, add or rewrite a test, or change an assertion or any quoted text. Inside an assertion, `isNaN` and `sort()` are left alone too, because there the result could differ.
+
+One case can't be seen this way: `Number.isNaN` doesn't convert its argument, so a result that is stored first and asserted later could change. Your tests still have to pass.
+
+The rules and folders are set by `limits.mechanicalRules` and `limits.mechanicalPaths`. Other protected files in those folders, such as `package.json`, stay protected.
+
+## The morning report
+
+Code writes every count, list, link and reason from the facts in `night.json`. `tirion` may add a short intro and one plain sentence per rejected fix. Its text is dropped, and you get the plain report, if `tirion` is unavailable or the text contains a number, a counting word, a link, a path, a file or rule name, an unknown issue, or a merge that didn't happen.
+
+Those checks can't catch every misleading sentence, so the original reason always stays above the reworded one. Set `report.useModel` to `false` to never ask a model.
+
+## What Omega does here
+
+| Omega feature | What it does in Chowkidar |
+| --- | --- |
+| `agent`, `tool` | Define the four agents and their tools |
+| `defineTeam`, `omega_handoff` | Put the agents in a fixed order. Each step is set to `handoffs: "route"`, so Omega starts the next agent from the previous agent's handoff. |
+| `AgentWorkflowRunner` | Runs the team, and the 11 steps inside Fixer and Verifier. Makes a checkpoint after every agent and every step, and resumes from it. |
+| `FileDurableRunStore`, `DurableRunController`, `DurableRunWorker` | Keep the night's jobs (polls, issues, the report), run them one at a time, and pick up a job that was cut off |
+| `SubagentSupervisor`, `LocalSandbox` | Start `tirion` with a time limit and a minimal environment, and record each session |
+| `createMemoryEventLog` | Remembers finished issues from earlier nights |
+
+What Chowkidar's own code does:
+
+- **Every decision:** which issues are safe, the verifier rules, merging, reverting and when to stop.
+- **Saving checkpoints:** Omega creates them and resumes from them; Chowkidar writes them to disk.
+- **Never merging twice:** each merge first asks GitHub whether the pull request is already merged.
+- **Starting the team:** Omega's durable worker runs single agents and doesn't follow handoffs. Each issue job therefore runs a small launcher agent, `chowkidar`, whose only tool starts or resumes the team. It isn't a member of the team.
+- **Watch mode:** the timing of polls. Omega has no part in it, except that each poll is one of its jobs.
+
+### Omega on Windows
+
+| What goes wrong | What Chowkidar does |
+| --- | --- |
+| `FileMemoryStore` locks with symlinks, which Windows refuses without Developer Mode | Uses the event log from the same package |
+| `FileDurableRunStore` fails with `EPERM` while another program, such as a virus scanner, holds its file | Repeats the operation for up to about nine seconds |
+| A timeout stops only the direct process, not what it started | Gives `tirion` its own, earlier `--timeout`, so it can clean up itself |
+| Workers don't get `USERPROFILE`, `LOCALAPPDATA` and similar variables, so `tirion` can't find its sign-in | Passes those variables by name |
+| Files that Omega marks as owner-only get no such protection | Keeps tokens out of them. They have the normal permissions of your folder. |
+
+One limit isn't about Windows: with its tool journal on, Omega refuses to repeat a tool that a kill cut off. The journal is switched off, because Chowkidar's tools are written to be repeated.
 
 ## Before you start
 
@@ -54,14 +109,19 @@ For a first run, set `limits.maxIssuesPerNight` to 1.
 
 ```powershell
 node dist\cli.js run              # carry on with an unfinished night, or start tonight's
+node dist\cli.js run --hours 6.5  # keep watching for new issues for 6.5 hours
 node dist\cli.js run --again      # start another run on the same date
-node dist\cli.js report           # print the newest morning report
+node dist\cli.js report           # show the newest night's counts and where its report is
 ```
+
+Without `--hours`, the night ends when the queue is empty. With it, Scout polls SonarQube again whenever the queue is empty and 15 minutes have passed, and logs each poll. When the time is up, no new fix starts, but one that is under way is finished. `limits.maxIssuesPerNight` counts for the whole night. Three rejections in a row, or a revert that needs you, still end the night early.
+
+While it runs, Chowkidar tells Windows every 30 seconds that the PC is in use, so it doesn't go to sleep when idle. It changes no power settings. Closing the lid or choosing Sleep still works.
 
 To run it every night at 23:00:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\register-task.ps1 -At 23:00
+powershell -ExecutionPolicy Bypass -File scripts\register-task.ps1 -At 23:00 -Hours 6.5
 ```
 
 ## Settings
@@ -69,13 +129,18 @@ powershell -ExecutionPolicy Bypass -File scripts\register-task.ps1 -At 23:00
 | Setting | Meaning |
 | --- | --- |
 | `rules.allow` | The only rules Scout may queue. The defaults are low-risk TypeScript and JavaScript rules. |
-| `commands.setup`, `commands.test` | How to install and test the target repo. `setup` is optional. |
+| `target.path` | The clone of the target repo. It must be in the same parent folder as Chowkidar, or deeper. |
+| `commands.setup`, `commands.test` | How to install and test the target repo. `setup` is optional. Each is one program with its arguments: there is no shell, so `&&`, `\|` and `>` are refused. On Windows, tools that are `.cmd` files must be run through `npm` or `npx`. |
+| `sonar.organization`, `sonar.projectKey` | The SonarQube Cloud project of the target. `organization` is optional. |
 | `sonar.analysisTimeoutMinutes` | How long to wait for each analysis |
 | `fixer.timeoutMinutes`, `fixer.maxModelRequests` | Limits for each `tirion` run |
+| `watch.pollMinutes` | Time between polls with `--hours`. The default is 15. |
+| `report.useModel` | Whether `tirion` may reword the report. The default is `true`. |
 | `limits.maxIssuesPerNight` | The most issues to try in one night |
 | `limits.maxFilesChanged`, `limits.maxLinesChanged` | The largest fix that is accepted |
 | `limits.stopAfterConsecutiveRejections` | Stop for the night after this many rejections in a row |
 | `limits.protectedPaths` | Files a fix may not change, and where Scout ignores issues |
+| `limits.mechanicalRules`, `limits.mechanicalPaths` | The rules that may be fixed in protected folders, and which of the `protectedPaths` they open. Rules must be in `rules.allow` too. |
 | `target.worktreeRoot` | Where fixes are made. The default is a `-chowkidar` folder beside the target repo. |
 
 ## Files from each run
@@ -84,24 +149,39 @@ powershell -ExecutionPolicy Bypass -File scripts\register-task.ps1 -At 23:00
 runs/
   memory.jsonl               issues finished on earlier nights
   2026-12-22/
-    steps.log                one timestamped line per step
-    report.md                the morning report
-    night.json               the queue and each result
-    checkpoints/<issue>.json the last saved step of each issue
+    steps.log                one timestamped line per step, poll and handoff (committed)
+    report.md                the morning report (committed)
+    night.json               the queue and each result (committed)
+    queue.json               Omega's durable store: the night's jobs
+    team/<issue>.json        the last agent that finished, for each issue
+    checkpoints/<issue>.json the last step that finished, for each issue
     tirion-sessions.json     what each tirion run printed
+```
+
+Git keeps only `steps.log`, `report.md` and `night.json`. Everything else in `runs/` is ignored, because it holds raw output. Chowkidar never commits these files itself.
+
+Every line in `steps.log` names an agent. `chowkidar` stands for the program itself, for example during preflight:
+
+```
+2026-12-22T22:15:00.000Z [night] scout: poll 2: 4 open, 1 new
+2026-12-22T22:15:01.000Z [AZ6m...] scout: handoff to fixer
+2026-12-22T22:15:02.000Z [AZ6m...] fixer: fixer_fix: started
 ```
 
 ## If it is killed
 
-Run it again, or let the next scheduled run do it. Each issue continues from its last saved step, and finished issues are never redone. The step that was cut off runs again, so each step first looks for work it has already done. For example, a pull request that GitHub had already merged is not merged twice.
+Run it again, or let the next scheduled run do it. Omega finds the job that was cut off, the team continues with the agent that was working, and that agent continues from its last saved step. Finished issues are never redone, and a night started with `--hours` keeps its original end time. The step that was cut off runs again, so each step first looks for work it has already done. For example, a pull request that GitHub had already merged is not merged twice.
 
-If the network or a service is down, the night stops and the next run carries on from the same step.
+If the network or a service is down, the job is parked. With `--hours` it is tried again 15 minutes later. Otherwise the night stops, and the next run carries on from the same step.
 
 ## Security
 
-- Tokens are never passed to `tirion`, your tests or setup command, and never written to logs. Git gets the GitHub token only when it fetches or pushes.
+- Tokens are never passed to `tirion`, your tests or setup command. Git gets the GitHub token only when it fetches or pushes.
+- The committed run files can quote output from your tests and `tirion`. Every value in `.env`, secret-looking environment variables and common token formats are masked as `[redacted]` first. A secret of your target repo with an unusual format could still get through if its tests print it, so look over the files before you push them. They also contain local folder paths.
+- Paths from the command line, the config and saved state are normalised, with links followed, and must stay inside an allowed folder. A `--config` file must be in Chowkidar's own folder.
+- Programs are started with a list of arguments and never through a shell. Text from outside loses its control characters before it is logged.
 - The target repo's `pre-push` hook is skipped, because it would run changed code with that token in reach. Commit hooks still run.
-- `tirion` runs with workspace access, and any action that would need approval ends that run.
+- For a fix, `tirion` runs with workspace access, and any action that would need approval ends that run. For the report, it runs in an empty folder with every tool denied. It is sent the rejection reasons, which can quote your test output, with secrets masked in the same way.
 - Your tests run model-written code as your Windows user, before anyone has reviewed it. Keep the allow-list narrow, and use tokens limited to this one repo and project.
 
 ## Develop
