@@ -2,8 +2,13 @@ import {
   FileSubagentSessionStore,
   LocalSandbox,
   SubagentSupervisor,
-  createShellSubagentProfile
+  createShellSubagentProfile,
+  type SubagentSessionRecord
 } from "@future-agi/omega-core";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { cleanText } from "../log-text.ts";
 
 export type WorkerResult =
   | { status: "done"; summary: string }
@@ -13,6 +18,11 @@ export type WorkerResult =
 
 export interface Worker {
   run(task: string, worktree: string): Promise<WorkerResult>;
+}
+
+/** Answers a prompt with text and touches nothing. It throws when there is no answer. */
+export interface Writer {
+  write(prompt: string): Promise<string>;
 }
 
 export interface TirionOptions {
@@ -51,7 +61,22 @@ export function tirionArgs(options: Pick<TirionOptions, "timeoutSeconds" | "maxM
   ];
 }
 
-export class TirionWorker implements Worker {
+const WRITER_TIMEOUT_SECONDS = 180;
+
+/** For rewording the report: every tool is denied, so tirion can only answer. */
+export function tirionWriterArgs(): string[] {
+  return [
+    "--prompt", "-",
+    "--access", "manual",
+    "--prompt-permission-mode", "fail-on-ask",
+    "--deny-tool", "*",
+    "--no-subagents",
+    "--timeout", String(WRITER_TIMEOUT_SECONDS),
+    "--max-model-requests", "3"
+  ];
+}
+
+export class TirionWorker implements Worker, Writer {
   private readonly options: TirionOptions;
 
   constructor(options: TirionOptions) {
@@ -59,6 +84,24 @@ export class TirionWorker implements Worker {
   }
 
   async run(task: string, worktree: string): Promise<WorkerResult> {
+    const { result, error } = await this.start(task, worktree, tirionArgs(this.options), this.options.timeoutSeconds);
+    return toWorkerResult(result, error);
+  }
+
+  async write(prompt: string): Promise<string> {
+    // An empty folder, so there is nothing of yours to read even by accident.
+    const folder = mkdtempSync(path.join(tmpdir(), "chowkidar-report-"));
+    try {
+      const { result, error } = await this.start(prompt, folder, tirionWriterArgs(), WRITER_TIMEOUT_SECONDS);
+      const outcome = toWorkerResult(result, error);
+      if (result === undefined || outcome.status !== "done") throw new Error(outcome.summary);
+      return result.stdout;
+    } finally {
+      rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    }
+  }
+
+  private async start(task: string, root: string, args: string[], timeoutSeconds: number): Promise<SubagentSessionRecord> {
     const env = Object.fromEntries(
       PASSED_VARIABLES.flatMap((name) => (process.env[name] === undefined ? [] : [[name, process.env[name]]]))
     ) as Record<string, string>;
@@ -76,14 +119,13 @@ export class TirionWorker implements Worker {
           name: "Tirion fixer",
           runtime: "code-agent",
           command: this.options.command,
-          args: tirionArgs(this.options),
+          args,
           env,
-          timeoutMs: this.options.timeoutSeconds * 1000 + BACKSTOP_MS
+          timeoutMs: timeoutSeconds * 1000 + BACKSTOP_MS
         }),
-        sandbox: new LocalSandbox({ mode: "local", root: worktree, inheritEnv: false })
+        sandbox: new LocalSandbox({ mode: "local", root, inheritEnv: false })
       });
-      const finished = await supervisor.wait(session.id);
-      return toWorkerResult(finished.result, finished.error);
+      return await supervisor.wait(session.id);
     } finally {
       supervisor.dispose();
     }
@@ -95,8 +137,8 @@ export function toWorkerResult(
   error: string | undefined
 ): WorkerResult {
   if (result === undefined) return { status: "failed", summary: `tirion did not start: ${error ?? "unknown error"}` };
-  if (result.exitCode === 0) return { status: "done", summary: result.stdout.trim().slice(-1500) };
+  if (result.exitCode === 0) return { status: "done", summary: cleanText(result.stdout).trim().slice(-1500) };
   if (result.exitCode === EXIT_UNREACHABLE) return { status: "unavailable", summary: "tirion could not reach its model provider" };
   if (result.timedOut || result.exitCode === EXIT_TIMED_OUT) return { status: "failed", summary: "tirion ran out of time" };
-  return { status: "failed", summary: `tirion exited with code ${result.exitCode}: ${result.stderr.trim().slice(-500)}` };
+  return { status: "failed", summary: `tirion exited with code ${result.exitCode}: ${cleanText(result.stderr).trim().slice(-500)}` };
 }

@@ -4,6 +4,22 @@ import path from "node:path";
 const RENAME_ATTEMPTS = 10;
 const BUSY = new Set(["EPERM", "EBUSY", "EACCES"]);
 
+function isBusy(error: unknown): boolean {
+  return BUSY.has((error as NodeJS.ErrnoException).code ?? "");
+}
+
+/** Repeats a file operation while another program holds the file, for about ten seconds at most. */
+export async function retryBusy<T>(operation: () => Promise<T>): Promise<T> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (attempt >= RENAME_ATTEMPTS || !isBusy(error)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 200 * attempt));
+    }
+  }
+}
+
 function pause(ms: number): void {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
@@ -27,8 +43,7 @@ export function writeJsonAtomic(file: string, value: unknown): void {
       renameSync(temporary, file);
       return;
     } catch (error) {
-      const code = (error as NodeJS.ErrnoException).code ?? "";
-      if (attempt >= RENAME_ATTEMPTS || !BUSY.has(code)) throw error;
+      if (attempt >= RENAME_ATTEMPTS || !isBusy(error)) throw error;
       pause(20 * attempt);
     }
   }

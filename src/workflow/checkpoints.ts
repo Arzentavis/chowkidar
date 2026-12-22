@@ -7,12 +7,12 @@ interface SavedCheckpoint {
   checkpoint: AgentWorkflowCheckpoint;
 }
 
-/** One checkpoint file per issue. Each save replaces the last one in a single step. */
+/** One checkpoint file per issue and workflow. Each save replaces the last one in a single step. */
 export class CheckpointFile {
   private readonly file: string;
 
-  constructor(runDir: string, issueKey: string) {
-    this.file = path.join(runDir, "checkpoints", `${issueKey.replaceAll(/[^\w-]/g, "_")}.json`);
+  constructor(runDir: string, issueKey: string, folder: "checkpoints" | "team" = "checkpoints") {
+    this.file = path.join(runDir, folder, `${issueKey.replaceAll(/[^\w-]/g, "_")}.json`);
   }
 
   save(workflowRunId: string, checkpoint: AgentWorkflowCheckpoint): void {

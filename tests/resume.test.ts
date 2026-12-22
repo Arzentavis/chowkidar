@@ -1,30 +1,9 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { once } from "node:events";
 import path from "node:path";
-import { describe, it, type TestContext } from "node:test";
-import { setTimeout as wait } from "node:timers/promises";
-import { fileURLToPath } from "node:url";
+import { describe, it } from "node:test";
 import { loadNight, planNight, runNight } from "../src/workflow/night-run.ts";
-import { FakeWorld, tempDir, testIssue, type Effect, type Scenario } from "./helpers/fake-world.ts";
-
-const CHILD = fileURLToPath(new URL("./helpers/night-child.ts", import.meta.url));
-
-/** Starts a night in another process, waits until it hangs after the given effect, and kills it. */
-async function killDuring(t: TestContext, scenario: Scenario, effect: Effect["type"]): Promise<FakeWorld> {
-  const world = new FakeWorld(tempDir(t), scenario);
-  const child = spawn(process.execPath, [CHILD, world.dir, JSON.stringify(scenario)], { stdio: ["ignore", "ignore", "inherit"] });
-  const exited = once(child, "exit");
-  const deadline = Date.now() + 60_000;
-  while (world.effects(effect).length === 0) {
-    assert.ok(Date.now() < deadline && child.exitCode === null, `the child never reached ${effect}`);
-    await wait(50);
-  }
-  child.kill("SIGKILL");
-  await exited;
-  world.scenario = { ...scenario, hangAt: undefined };
-  return world;
-}
+import { testIssue, type FakeWorld } from "./helpers/fake-world.ts";
+import { killDuring } from "./helpers/kill.ts";
 
 async function resume(world: FakeWorld) {
   const runs = path.join(world.dir, "runs");

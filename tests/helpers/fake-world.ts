@@ -8,14 +8,17 @@ import type { GitApi } from "../../src/services/git.ts";
 import type { GitHubApi, PullRequest } from "../../src/services/github.ts";
 import { FileIssueMemory } from "../../src/services/memory.ts";
 import type { SonarApi } from "../../src/services/sonar.ts";
-import type { Worker, WorkerResult } from "../../src/services/tirion.ts";
+import type { Worker, WorkerResult, Writer } from "../../src/services/tirion.ts";
 import type { QueuedIssue } from "../../src/types.ts";
 import type { DiffEvidence } from "../../src/verifier/rules.ts";
 import type { Deps } from "../../src/workflow/deps.ts";
 
 export function testConfig(): Config {
   const file = new URL("../../chowkidar.config.json", import.meta.url);
-  return parseConfig(JSON.parse(readFileSync(file, "utf8")), tmpdir());
+  const config = parseConfig(JSON.parse(readFileSync(file, "utf8")), tmpdir());
+  // The real limits change from night to night, so the tests bring their own.
+  Object.assign(config.limits, { maxIssuesPerNight: 10, maxFilesChanged: 3, maxLinesChanged: 80, stopAfterConsecutiveRejections: 3 });
+  return config;
 }
 
 export function testIssue(number: number, overrides: Partial<QueuedIssue> = {}): QueuedIssue {
@@ -39,6 +42,8 @@ export interface Scenario {
   issues: QueuedIssue[];
   worker?: WorkerResult;
   diff?: DiffEvidence;
+  /** The changed file in full. Only asked for in folders that are open to mechanical rules. */
+  texts?: { before: string; after: string };
   testsPass?: boolean;
   /** Gate per kind of pull request. Null means the analysis never arrives. */
   fixGate?: string | null;
@@ -49,12 +54,18 @@ export interface Scenario {
   statusAfterMerge?: string;
   mainMoves?: boolean;
   revertConflicts?: boolean;
+  /** How many of the issues are open at each poll. After the last number, all of them are. */
+  openAtPoll?: number[];
+  /** Polls that fail, counted from 1. */
+  failingPolls?: number[];
+  /** What the model answers when it is asked to reword the report. Without it the model is down. */
+  wording?: string;
   /** Stops forever at this point, so a test can kill the process there. */
-  hangAt?: "worker" | "after_merge";
+  hangAt?: "poll" | "worker" | "after_merge" | "writer";
 }
 
 export interface Effect {
-  type: "workspace" | "worker" | "push" | "pr_opened" | "pr_closed" | "merged" | "tests";
+  type: "workspace" | "worker" | "push" | "pr_opened" | "pr_closed" | "merged" | "tests" | "poll" | "writer";
   [detail: string]: unknown;
 }
 
@@ -91,6 +102,7 @@ export class FakeWorld {
       github: this.github,
       git: this.git,
       worker: this.worker,
+      writer: this.writer,
       checks: {
         setup: async () => {},
         test: (worktree) => {
@@ -153,6 +165,7 @@ export class FakeWorld {
       const issue = this.scenario.issues.find((item) => worktree.includes(item.key.slice(-8)));
       return Promise.resolve(this.scenario.diff ?? { files: [issue?.file ?? ""], linesChanged: 1, addedLines: [] });
     },
+    texts: (_worktree, _baseSha, file) => Promise.resolve({ file, before: null, after: null, ...this.scenario.texts }),
     commitAll: (workspace) => Promise.resolve(`head-${workspace.branch}`),
     push: (_worktree, _headSha, branch) => {
       this.record({ type: "push", branch });
@@ -189,7 +202,13 @@ export class FakeWorld {
   };
 
   private readonly sonar: SonarApi = {
-    openIssues: () => Promise.resolve(this.scenario.issues),
+    openIssues: async () => {
+      this.record({ type: "poll" });
+      if (this.scenario.hangAt === "poll") await this.hang();
+      const number = this.effects("poll").length;
+      if (this.scenario.failingPolls?.includes(number)) throw new Error("SonarQube is down");
+      return this.scenario.issues.slice(0, this.scenario.openAtPoll?.[number - 1] ?? this.scenario.issues.length);
+    },
     issue: (key) => {
       const issue = this.scenario.issues.find((item) => item.key === key);
       if (issue === undefined) return Promise.resolve(null);
@@ -204,6 +223,15 @@ export class FakeWorld {
     },
     countPullRequestIssues: () => Promise.resolve(this.scenario.sameRuleIssues ?? 0),
     latestMainCommit: () => Promise.resolve(this.mainSha())
+  };
+
+  private readonly writer: Writer = {
+    write: async (prompt) => {
+      this.record({ type: "writer", prompt });
+      if (this.scenario.hangAt === "writer") await this.hang();
+      if (this.scenario.wording === undefined) throw new Error("no model");
+      return this.scenario.wording;
+    }
   };
 
   private readonly worker: Worker = {

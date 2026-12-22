@@ -1,5 +1,6 @@
+import type { NightState } from "../night/state.ts";
 import type { IssueState } from "../types.ts";
-import type { NightState } from "../workflow/night-run.ts";
+import type { Wording } from "./wording.ts";
 
 function oneLine(text: string): string {
   return text.replaceAll(/\s+/g, " ").trim();
@@ -19,14 +20,16 @@ function section(heading: string, lines: string[]): string[] {
   return lines.length === 0 ? [] : [`## ${heading}`, "", ...lines, ""];
 }
 
-function rejectedLines(state: IssueState): string[] {
+function rejectedLines(state: IssueState, inPlainWords: string | undefined): string[] {
   const reasons = (state.rejection?.reasons ?? []).map((reason) => `  - ${oneLine(reason.text)}`);
   if (state.revert?.status === "merged") reasons.push(`  - It was merged, then reverted${link("revert", state.revert.prUrl)}`);
+  // The original reasons always stay, because code cannot catch every misleading sentence.
+  if (inPlainWords !== undefined) reasons.push(`  - In plain words: ${inPlainWords}`);
   return [`- ${title(state)}${link("pull request", state.prUrl)}`, ...reasons];
 }
 
-/** The morning report. It is built only from saved state, so it can be written again at any time. */
-export function morningReport(night: NightState): string {
+/** The morning report. It is built only from saved facts, so it can be written again at any time. */
+export function morningReport(night: NightState, wording?: Wording): string {
   const done = night.queue.flatMap((item) => (item.result === null ? [] : [item.result]));
   const merged = done.filter((state) => state.outcome === "merged");
   const rejected = done.filter((state) => state.outcome === "rejected");
@@ -39,6 +42,7 @@ export function morningReport(night: NightState): string {
     `# Chowkidar report: ${night.runId}`,
     "",
     `Started ${night.startedAt}, ${ended}.`,
+    ...(wording === undefined ? [] : ["", wording.intro]),
     ...(night.stopReason === null ? [] : ["", `**Stopped early:** ${oneLine(night.stopReason)}`]),
     "",
     "| Tried | Merged | Rejected |",
@@ -53,7 +57,7 @@ export function morningReport(night: NightState): string {
           `The revert was not merged${link("revert", state.revert?.prUrl ?? null)}: ${oneLine(state.revert?.note ?? "")}`
       )
     ),
-    ...section("Rejected", rejected.flatMap(rejectedLines)),
+    ...section("Rejected", rejected.flatMap((state) => rejectedLines(state, wording?.rejected[state.issue.key]))),
     ...section("Merged", merged.map((state) => `- ${title(state)}${link("pull request", state.prUrl)}`)),
     ...section("Skipped", skipped.map((state) => `- ${title(state)}: ${oneLine(state.skipped ?? "")}`)),
     ...section(

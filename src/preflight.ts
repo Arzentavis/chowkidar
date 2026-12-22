@@ -5,9 +5,9 @@ import type { Deps } from "./workflow/deps.ts";
 /** Proves the setup works before any issue is touched. It throws with the first problem found. */
 export async function preflight(deps: Deps): Promise<void> {
   const { config, git, sonar, checks, log } = deps;
-  const step = (name: string, message: string): void => log.write("night", `preflight ${name}`, message);
+  const step = (name: string, message: string): void => log.write("night", "chowkidar", `preflight ${name}: ${message}`);
 
-  const options = { cwd: config.target.path, env: childEnv(), timeoutMs: 60_000 };
+  const options = { cwd: config.target.path, root: config.target.allowedRoot, env: childEnv(), timeoutMs: 60_000 };
   const origin = await runCommand("git", ["remote", "get-url", "origin"], options);
   if (origin.exitCode !== 0) throw new Error(`target.path is not a git repo with an origin: ${outputTail(origin)}`);
   if (!origin.stdout.toLowerCase().includes(config.github.repository.toLowerCase())) {

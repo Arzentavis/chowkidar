@@ -5,7 +5,7 @@ import type { GitHubApi } from "../services/github.ts";
 import type { Sleep } from "../services/http.ts";
 import type { IssueMemory } from "../services/memory.ts";
 import type { SonarApi } from "../services/sonar.ts";
-import type { Worker } from "../services/tirion.ts";
+import type { Worker, Writer } from "../services/tirion.ts";
 import type { TestEvidence } from "../types.ts";
 
 export interface ProjectChecks {
@@ -21,6 +21,8 @@ export interface Deps {
   github: GitHubApi;
   git: GitApi;
   worker: Worker;
+  /** The model that may reword the report. */
+  writer: Writer;
   checks: ProjectChecks;
   memory: IssueMemory;
   log: StepLog;
