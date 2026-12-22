@@ -145,6 +145,7 @@ powershell -ExecutionPolicy Bypass -File scripts\register-task.ps1 -At 23:00 -Ho
 | `commands.setup`, `commands.test` | How to install and test the target repo. `setup` is optional. Each is one program with its arguments: there is no shell, so `&&`, `\|` and `>` are refused. On Windows, tools that are `.cmd` files must be run through `npm` or `npx`. |
 | `sonar.organization`, `sonar.projectKey` | The SonarQube Cloud project of the target. `organization` is optional. |
 | `sonar.analysisTimeoutMinutes` | How long to wait for each analysis |
+| `fixer.model`, `fixer.effort` | The model and reasoning effort for fixes, for example `claude-haiku-5-5` and `low`. Leave one out to use `tirion`'s own setting. The report's wording always uses `tirion`'s own settings. |
 | `fixer.timeoutMinutes`, `fixer.maxModelRequests` | Limits for each `tirion` run |
 | `watch.pollMinutes` | Time between polls with `--hours`. The default is 15. |
 | `report.useModel` | Whether `tirion` may reword the report. The default is `true`. |
@@ -186,7 +187,16 @@ Every line in `steps.log` names an agent. `chowkidar` stands for the program its
 
 Run it again, or let the next scheduled run do it. Omega finds the job that was cut off, the team continues with the agent that was working, and that agent continues from its last saved step. Finished issues are never redone, and a night started with `--hours` keeps its original end time. The step that was cut off runs again, so each step first looks for work it has already done. For example, a pull request that GitHub had already merged is not merged twice.
 
-If the network or a service is down, the job is parked. With `--hours` it is tried again 15 minutes later. Otherwise the night stops, and the next run carries on from the same step.
+## If something outside is down
+
+This covers the network, SonarQube, GitHub, and a usage limit of `tirion`'s model plan. The job is parked, and what happens next depends on how you started:
+
+- **With `--hours`,** the problem and the time of the next try are logged, and the job is tried again every 15 minutes from the step that failed. That goes on until the time is up, also when the outage is there from the start.
+- **Without `--hours`,** the night stops, and the next run carries on from the same step.
+
+A parked fix is finished before others are started. If SonarQube answers but doesn't analyse a pull request in time, that fix is rejected and may be tried again on another night. Such rejections don't count towards the three in a row.
+
+Three things still end a night early, because waiting doesn't help: three fixes in a row that failed for another reason, a revert that needs you, and a wrong setup found at the start, such as a refused token or tests that already fail on main.
 
 ## Security
 

@@ -65,7 +65,7 @@ export interface Scenario {
 }
 
 export interface Effect {
-  type: "workspace" | "reset" | "worker" | "push" | "pr_opened" | "pr_closed" | "merged" | "tests" | "poll" | "writer";
+  type: "workspace" | "workspace_removed" | "reset" | "worker" | "push" | "pr_opened" | "pr_closed" | "merged" | "tests" | "poll" | "writer";
   [detail: string]: unknown;
 }
 
@@ -178,7 +178,10 @@ export class FakeWorld {
     isAncestor: () => Promise.resolve(true),
     revertCommit: (_worktree, sha) =>
       Promise.resolve(this.scenario.revertConflicts === true ? null : `head-chowkidar/revert-${sha.slice(0, 10)}`),
-    removeWorkspace: () => Promise.resolve()
+    removeWorkspace: ({ worktree }) => {
+      this.record({ type: "workspace_removed", worktree });
+      return Promise.resolve();
+    }
   };
 
   private readonly github: GitHubApi = {

@@ -1,4 +1,5 @@
 import type { Limits } from "../config.ts";
+import type { WorkerResult } from "../services/tirion.ts";
 import type { IssueState, QueuedIssue, Verdict } from "../types.ts";
 import { checkMechanicalEdits, describeEdit, mechanicalEdit } from "../verifier/mechanical.ts";
 import { checkDiff, isOpenedFor } from "../verifier/rules.ts";
@@ -21,11 +22,18 @@ export async function fixerBase(state: IssueState, deps: Deps): Promise<IssueSta
 export async function fixerFix(state: IssueState, deps: Deps): Promise<IssueState> {
   const baseSha = must(state.baseSha, "baseSha");
   const workspace = await deps.git.createWorkspace(baseSha, workspaceName(state.issue));
-  await deps.checks.setup(workspace.worktree);
-  // Every attempt starts from the clean base commit, also after a kill, whatever setup or an earlier attempt left behind.
-  await deps.git.resetWorkspace(workspace.worktree, baseSha);
-  const result = await deps.worker.run(fixerTask(state.issue, deps.config.limits), workspace.worktree);
-  if (result.status === "unavailable") throw new Error(result.summary);
+  let result: WorkerResult;
+  try {
+    await deps.checks.setup(workspace.worktree);
+    // Every attempt starts from the clean base commit, also after a kill, whatever setup or an earlier attempt left behind.
+    await deps.git.resetWorkspace(workspace.worktree, baseSha);
+    result = await deps.worker.run(fixerTask(state.issue, deps.config.limits), workspace.worktree);
+    if (result.status === "unavailable") throw new Error(result.summary);
+  } catch (error) {
+    // The step is tried again in a new worktree, so a long outage must not leave one behind for every attempt.
+    await deps.git.removeWorkspace(workspace);
+    throw error;
+  }
   const next = { ...state, ...workspace, fixSummary: result.summary };
   if (result.status === "done") return next;
   // An exit code says how tirion's session went, not whether the edit is good. The Verifier's rules and tests decide that.

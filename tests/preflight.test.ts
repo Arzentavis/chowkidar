@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { describe, it, type TestContext } from "node:test";
-import { preflight } from "../src/preflight.ts";
+import { SetupError, preflight } from "../src/preflight.ts";
+import { HttpError } from "../src/services/http.ts";
 import type { Deps } from "../src/workflow/deps.ts";
 import { FakeWorld, tempDir, type Scenario } from "./helpers/fake-world.ts";
 
@@ -38,6 +39,22 @@ describe("preflight", () => {
   it("stops when tirion is signed out", async (t) => {
     const { deps } = setup(t, { worker: { status: "failed", summary: "not signed in" } });
     await assert.rejects(preflight(deps), /cannot do any work yet: not signed in/);
+  });
+
+  it("tells a wrong setup, which needs a person, from an outage, which passes", async (t) => {
+    const isSetup = (expected: boolean) => (error: unknown) => error instanceof SetupError === expected;
+    const sonarFails = (error: Error): Deps => {
+      const { deps } = setup(t);
+      return { ...deps, sonar: { ...deps.sonar, latestMainCommit: () => Promise.reject(error) } };
+    };
+    await assert.rejects(preflight(sonarFails(new HttpError(401, "wrong token"))), isSetup(true));
+    await assert.rejects(preflight(sonarFails(new HttpError(503, "down"))), isSetup(false));
+    await assert.rejects(preflight(sonarFails(new TypeError("fetch failed"))), isSetup(false));
+    await assert.rejects(preflight(setup(t, { testsPass: false }).deps), isSetup(true));
+    await assert.rejects(preflight(setup(t, { worker: { status: "unavailable", summary: "limit reached" } }).deps), isSetup(false));
+    const { deps } = setup(t);
+    deps.config.fixer.command = "no-such-program-anywhere";
+    await assert.rejects(preflight(deps), isSetup(true));
   });
 
   it("stops when SonarQube has never analysed main", async (t) => {

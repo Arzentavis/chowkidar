@@ -1,6 +1,12 @@
 import { timeIsUp, type NightContext } from "./context.ts";
 import type { NightQueue } from "./queue.ts";
+import type { IssueState } from "../types.ts";
 import type { NightState, QueueItem } from "./state.ts";
+
+/** SonarQube's analysis did not arrive, or main moved. That says nothing about the fixes, so it must not end the night. */
+function wasOnlyBadTiming({ rejection }: IssueState): boolean {
+  return rejection?.step === "verifier_merge" && rejection.reasons.every((reason) => reason.retryable);
+}
 
 /** Something is wrong beyond one issue, so trying more tonight would not help. */
 function reasonToStop(queue: readonly QueueItem[], maxInARow: number): string | null {
@@ -8,7 +14,7 @@ function reasonToStop(queue: readonly QueueItem[], maxInARow: number): string | 
   if (results.some((result) => result.revert?.status === "needs_human")) {
     return "An unproven fix is on main and its revert could not be merged";
   }
-  const outcomes = results.map((result) => result.outcome).filter((outcome) => outcome !== "skipped");
+  const outcomes = results.filter((result) => !wasOnlyBadTiming(result)).map((result) => result.outcome).filter((outcome) => outcome !== "skipped");
   const inARow = outcomes.length - 1 - outcomes.findLastIndex((outcome) => outcome !== "rejected");
   return inARow >= maxInARow ? `${inARow} fixes in a row were rejected` : null;
 }
@@ -27,12 +33,15 @@ async function recover({ book }: NightContext, queue: NightQueue): Promise<strin
   return null;
 }
 
-async function waitForNextPoll({ deps, book }: NightContext, afterTrouble: boolean): Promise<void> {
+async function waitForNextPoll({ deps, book }: NightContext, trouble: string | null): Promise<void> {
   const { lastPollAt, until } = book.state;
   const now = deps.now().getTime();
   // After trouble the wait counts from now, so a service that is down is not asked again at once.
-  const from = afterTrouble || typeof lastPollAt !== "string" ? now : Date.parse(lastPollAt);
+  const from = trouble !== null || typeof lastPollAt !== "string" ? now : Date.parse(lastPollAt);
   const next = Math.min(from + deps.config.watch.pollMs, Date.parse(until ?? ""));
+  if (trouble !== null) {
+    deps.log.write("night", "chowkidar", `waiting until ${new Date(next).toISOString()} because of a problem outside: ${trouble}`);
+  }
   if (next > now) await deps.sleep(next - now);
 }
 
@@ -64,7 +73,7 @@ export async function workNight(context: NightContext, queue: NightQueue): Promi
   if ((night.polls ?? 0) === 0) await queue.addPoll(1);
   let trouble = (await recover(context, queue)) ?? (await drain(context, queue));
   while (watching && !isOver(context)) {
-    await waitForNextPoll(context, trouble !== null);
+    await waitForNextPoll(context, trouble);
     if (timeIsUp(context)) break;
     if (trouble === null) await queue.addPoll((night.polls ?? 0) + 1);
     trouble = (await recover(context, queue)) ?? (await drain(context, queue));

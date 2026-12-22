@@ -18,7 +18,7 @@ import { SonarClient } from "./services/sonar.ts";
 import { TirionWorker } from "./services/tirion.ts";
 import type { Deps } from "./workflow/deps.ts";
 import { takeLock } from "./workflow/lock.ts";
-import { planNight, runNight } from "./workflow/night-run.ts";
+import { runSession } from "./workflow/session.ts";
 
 const HELP = `Chowkidar fixes SonarQube issues overnight, one pull request per fix.
 
@@ -74,20 +74,14 @@ function parseHours(text: string | undefined): number | null {
 
 async function run(configFile: string, again: boolean, hours: number | null): Promise<number> {
   const until = hours === null ? null : new Date(Date.now() + hours * HOUR_MS);
+  // Read once before anything starts, so a wrong config or .env is reported at once, also in watch mode.
+  buildDeps(configFile, "preflight");
   const release = takeLock(RUNS);
   const allowSleep = keepAwake(() => console.error("Windows could not be told to stay awake, so this PC may go to sleep."));
   try {
-    let plan = planNight(RUNS, new Date(), again);
-    if (plan === null) console.log("Tonight's run is already finished. Use --again to start another.");
-    while (plan !== null) {
-      const deps = buildDeps(configFile, plan.runId);
-      await preflight(deps);
-      const night = await runNight(plan, deps, RUNS, until);
-      if (night.status === "stopped") return 1;
-      // After finishing an older night, go on to tonight's.
-      plan = plan.resume ? planNight(RUNS, new Date(), false) : null;
-    }
-    return 0;
+    return await runSession({
+      runsDir: RUNS, again, until, preflight, now: () => new Date(), createDeps: (runId) => buildDeps(configFile, runId)
+    });
   } finally {
     allowSleep();
     release();
