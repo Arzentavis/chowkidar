@@ -21,7 +21,7 @@ function setup(t: TestContext) {
   git("add", ".");
   git("commit", "--quiet", "-m", "first");
   git("push", "--quiet", remoteUrl, "main");
-  const repo = new GitRepo({ repoPath, worktreeRoot: path.join(dir, "trees"), mainBranch: "main", remoteUrl, githubToken: null });
+  const repo = new GitRepo({ allowedRoot: dir, repoPath, worktreeRoot: path.join(dir, "trees"), mainBranch: "main", remoteUrl, githubToken: null });
   return { git, repo };
 }
 
@@ -37,6 +37,9 @@ describe("GitRepo", () => {
 
     const diff = await repo.diff(workspace.worktree, base);
     assert.deepEqual(diff, { files: ["a.ts", "new.ts"], linesChanged: 3, addedLines: ["2 // NOSONAR", "x"] });
+
+    assert.deepEqual(await repo.texts(workspace.worktree, base, "a.ts"), { file: "a.ts", before: "one\ntwo\n", after: "one\n2 // NOSONAR\n" });
+    assert.deepEqual(await repo.texts(workspace.worktree, base, "new.ts"), { file: "new.ts", before: null, after: "x\n" });
 
     const head = await repo.commitAll(workspace, base, "fix");
     await repo.push(workspace.worktree, head, workspace.branch);

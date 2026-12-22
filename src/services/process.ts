@@ -1,6 +1,8 @@
 import { spawn, type ChildProcessByStdio } from "node:child_process";
 import path from "node:path";
 import type { Readable } from "node:stream";
+import { cleanText } from "../log-text.ts";
+import { resolveWithin } from "../safe-path.ts";
 
 export interface CommandResult {
   exitCode: number;
@@ -11,13 +13,14 @@ export interface CommandResult {
 
 export interface CommandOptions {
   cwd: string;
+  /** The folder that cwd must be in. */
+  root: string;
   env: NodeJS.ProcessEnv;
   timeoutMs: number;
-  /** Set only for command lines from the config file, such as `npm test`, which need a shell on Windows. */
-  shell?: boolean;
 }
 
-const MAX_OUTPUT = 1_000_000;
+/** Longer output loses its beginning. */
+export const MAX_OUTPUT = 1_000_000;
 
 const KILL_GRACE_MS = 5000;
 
@@ -38,13 +41,16 @@ function killTree(child: ChildProcessByStdio<null, Readable, Readable>): void {
   }, KILL_GRACE_MS).unref();
 }
 
-/** Runs a command and resolves with its result. It rejects only when the command could not be started. */
+/**
+ * Runs a program and resolves with its result. It rejects only when the program could not be started. There is never a
+ * shell in between, so the arguments reach the program exactly as given.
+ */
 export function runCommand(command: string, args: readonly string[], options: CommandOptions): Promise<CommandResult> {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, {
-      cwd: options.cwd,
+      cwd: resolveWithin(options.root, options.cwd, "The working folder"),
       env: options.env,
-      shell: options.shell ?? false,
+      shell: false,
       windowsHide: true,
       detached: process.platform !== "win32",
       stdio: ["ignore", "pipe", "pipe"]
@@ -75,5 +81,5 @@ export function runCommand(command: string, args: readonly string[], options: Co
 
 /** The last lines of a command's output, short enough for a log or a report. */
 export function outputTail(result: CommandResult, lines = 12): string {
-  return `${result.stdout}\n${result.stderr}`.trim().split(/\r?\n/).slice(-lines).join("\n").slice(-1500);
+  return cleanText(`${result.stdout}\n${result.stderr}`).trim().split("\n").slice(-lines).join("\n").slice(-1500);
 }

@@ -1,5 +1,6 @@
 import type { Config } from "./config.ts";
 import { childEnv } from "./env.ts";
+import { toProcess } from "./services/command-line.ts";
 import { outputTail, runCommand, type CommandResult } from "./services/process.ts";
 import type { TestEvidence } from "./types.ts";
 import type { ProjectChecks } from "./workflow/deps.ts";
@@ -7,9 +8,11 @@ import type { ProjectChecks } from "./workflow/deps.ts";
 /** Runs the target repo's own setup and test commands, as written in the config file. */
 export class CommandChecks implements ProjectChecks {
   private readonly commands: Config["commands"];
+  private readonly worktreeRoot: string;
 
-  constructor(commands: Config["commands"]) {
+  constructor(commands: Config["commands"], worktreeRoot: string) {
     this.commands = commands;
+    this.worktreeRoot = worktreeRoot;
   }
 
   async setup(worktree: string): Promise<void> {
@@ -24,7 +27,9 @@ export class CommandChecks implements ProjectChecks {
     return { passed: result.exitCode === 0, summary: `exit code ${result.exitCode}\n${outputTail(result)}` };
   }
 
-  private run(command: string, cwd: string): Promise<CommandResult> {
-    return runCommand(command, [], { cwd, env: { ...childEnv(), CI: "true" }, timeoutMs: this.commands.timeoutMs, shell: true });
+  private async run(line: string, cwd: string): Promise<CommandResult> {
+    const { command, args } = toProcess(line);
+    const { timeoutMs } = this.commands;
+    return runCommand(command, args, { cwd, root: this.worktreeRoot, env: { ...childEnv(), CI: "true" }, timeoutMs });
   }
 }
