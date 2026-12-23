@@ -91,9 +91,9 @@ By hand, we:
 
 ## Team
 
-We are three students. We built this together in one room, on one laptop, over two days. That is why every commit shows Arka's GitHub account. We read the rules together, picked the idea together, and argued over most of the commands before anyone pressed Enter.
+We are three students. We built this together in one room, on one laptop, over two days. That is why every commit shows Arka's GitHub account. We read the rules together, picked the idea together, and talked through our prompts and the commands we typed before anyone pressed Enter.
 
-Arka Prabha Bauri: It was my laptop, so I did the typing. I installed Tirion and Omega, made the GitHub repo, and set up SonarQube Cloud and the two tokens. I forked Express and ran its 1,290 tests before we let any agent touch it. I pasted our prompts into Tirion, answered its questions, and read each command before I allowed it to run. I closed the terminal window in the pull-the-plug tests. I started the night run at 21:59 and left the laptop alone until morning.
+Arka Prabha Bauri: It was my laptop, so I did the typing. I installed Tirion and Omega, made the GitHub repo, and set up SonarQube Cloud and the two tokens. I forked Express and ran its 1,290 tests before we let any agent touch it. I pasted our prompts into Tirion, answered its questions, and followed the commands as they ran. I closed the terminal window in the pull-the-plug tests. I started the night run at 21:59 and left the laptop alone until morning.
 
 Aryan Raj: I sat with Arka through the build and worked out the commands and the answers to Tirion's questions with him. In the morning I checked the run log and the report against what GitHub and SonarQube showed, and we committed them. I read pull requests #1 to #18 on the Express fork by hand to check the fixes were right. I recorded the screen clips and the voice for the video, and edited it.
 
