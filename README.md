@@ -29,7 +29,7 @@ The 15 skipped issues had already been cleared by a neighbouring fix. Evidence: 
 
 **Our own repo.** The first scan of Chowkidar found 7 security issues. Now there are 0, and the gate is Passed.
 
-**Pull the plug.** We cut one run off three times: twice while Tirion was writing a fix, and once just after a merge. Each time it carried on from the last checkpoint. Both fixes were merged once. Look for `carrying on from the last checkpoint` in [steps.log](runs/2026-12-22-5/steps.log).
+**Pull the plug.** We cut one run off three times: twice during the fix step, and once just after a merge. Each time it carried on from the last checkpoint. Both fixes were merged once. Look for `carrying on from the last checkpoint` in [steps.log](runs/2026-12-22-5/steps.log).
 
 To repeat it without any accounts, run the tests that kill a real process inside each agent. The outside services are simulated:
 
