@@ -76,8 +76,16 @@ We built everything in this repo on 22 and 23 Dec 2026. The target is a fork we 
   - The fixer, pull requests 1 to 7: Claude Opus 5.6.
   - The fixer, pull requests 8 to 36, which include the whole 6-hour run: Claude Haiku 5.5 at low effort.
   - The wording of the morning report: Claude Opus 5.6.
-- **Claude** helped with planning, review, account setup in the browser and drafting documents.
-- **By hand:** **[TODO: TEAM TO FILL IN]**
+- **Claude** helped with planning, review, account setup in the browser and drafting documents. We drafted the plan, the prompts and the reviews with it, and decided what to accept.
+
+By hand, we:
+
+- created the GitHub repo, the SonarQube Cloud project and the two tokens
+- pasted the prompts into Tirion and answered its questions
+- approved the rule list, which Tirion proposed
+- started the runs, including the 6-hour one. Tirion started one, `2026-12-22-4`, when we asked it to retry two rejected fixes.
+- closed the terminal window for the pull-the-plug test
+- recorded the video
 
 ## Team
 
