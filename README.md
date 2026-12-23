@@ -57,6 +57,14 @@ Chowkidar is a team of four [Omega](https://github.com/future-agi/omega) agents:
 
 **Code decides; an LLM only writes the fix and rewords the report.** Omega asks a model what each agent does next. Here that "model" is a small set of fixed rules in `src/team/rules-provider.ts`: call the agent's own tool, then hand off to the next agent. No LLM chooses a tool, a handoff or an outcome.
 
+## Known limits
+
+- **The old issue is confirmed only after the merge.** On SonarQube's Free plan we can't confirm it on the pull request. If the issue is still there after the merge, Chowkidar reverts the fix automatically.
+- **The fork's own gate on main is red.** It failed on one condition: 14.3% duplicated lines on 56 new lines, where the limit is 3%. There are 0 new issues. It turned red during the 6-hour run, at 22:36 IST. Our fixes touched lines inside test blocks that were already near-copies, all in `test/res.location.js`. Each pull request passed its own gate.
+- **The http-to-https rule changes sample addresses inside tests.** The [rules for these edits](#fixes-in-test-and-examples) are below.
+- **The 6-hour run fixed nothing after its first 70 minutes.** The last fix finished at 23:09 IST. After that the queue was empty and Scout polled.
+- **We have not seen a real usage-limit outage.** The code handles one, and [we tested it](tests/outage.test.ts) with simulated services.
+
 ## What it will and won't do
 
 A fix is merged only if **all** of these hold:
