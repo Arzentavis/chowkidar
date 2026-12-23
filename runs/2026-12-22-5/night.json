@@ -1,0 +1,99 @@
+{
+  "runId": "2026-12-22-5",
+  "startedAt": "2026-12-22T15:46:28.826Z",
+  "endedAt": "2026-12-22T15:58:11.847Z",
+  "status": "finished",
+  "stopReason": null,
+  "queue": [
+    {
+      "issue": {
+        "key": "AaKdgRY8NO9n1_zxhwTH",
+        "rule": "css:S4649",
+        "message": "Missing generic font family",
+        "file": "examples/search/public/index.html",
+        "line": 9
+      },
+      "result": {
+        "runId": "2026-12-22-5",
+        "issue": {
+          "key": "AaKdgRY8NO9n1_zxhwTH",
+          "rule": "css:S4649",
+          "message": "Missing generic font family",
+          "file": "examples/search/public/index.html",
+          "line": 9
+        },
+        "baseSha": "3ef2c49430e06225867be3e8111497a5effc8b0d",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S4649-1_zxhwTH-2",
+        "branch": "chowkidar/S4649-1_zxhwTH-2",
+        "fixSummary": "I added `, sans-serif` to the end of the font list on line 9 of `examples/search/public/index.html`, so the `font` shorthand now ends `\"Helvetica Neue\", Helvetica, sans-serif;`. Sans-serif fits the Helvetica fonts already listed. I ran no tests or other commands, as requested.",
+        "headSha": "aef79517e7b2815cc0014367527785011cd5d308",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (3s)\n\n\n(node:54720) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 8,
+        "prUrl": "https://github.com/Arzentavis/express/pull/8",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "aef79517e7b2815cc0014367527785011cd5d308",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "c2e6b2885d8ca9d3ceee8457a3c8539c2f1d9e51",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T15:46:29.700Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXENO9n1_zxhwSw",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "file": "test/Router.js",
+        "line": 613
+      },
+      "result": {
+        "runId": "2026-12-22-5",
+        "issue": {
+          "key": "AaKdgRXENO9n1_zxhwSw",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.parseInt` over `parseInt`.",
+          "file": "test/Router.js",
+          "line": 613
+        },
+        "baseSha": "c2e6b2885d8ca9d3ceee8457a3c8539c2f1d9e51",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwSw-2",
+        "branch": "chowkidar/S7773-1_zxhwSw-2",
+        "fixSummary": "I changed line 613 in `test/Router.js` from `parseInt(ms, 10)` to `Number.parseInt(ms, 10)`, the only edit made. `Number.parseInt` is the same function, so behaviour is unchanged; I did not run tests or lint, as requested.",
+        "headSha": "9c3a2fe24fa37a69c88dd00ba0deb54cd9c9735d",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (3s)\n\n\n(node:28564) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 9,
+        "prUrl": "https://github.com/Arzentavis/express/pull/9",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "9c3a2fe24fa37a69c88dd00ba0deb54cd9c9735d",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "7404e0f12077a543c7db8621056344df1d6e105d",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T15:55:04.247Z"
+    }
+  ],
+  "until": null,
+  "polls": 1,
+  "lastPollAt": "2026-12-22T15:46:29.604Z",
+  "eligibleOpen": 43
+}

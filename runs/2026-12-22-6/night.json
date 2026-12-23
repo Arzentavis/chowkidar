@@ -1,0 +1,1758 @@
+{
+  "runId": "2026-12-22-6",
+  "startedAt": "2026-12-22T16:30:21.978Z",
+  "endedAt": "2026-12-22T22:59:25.682Z",
+  "status": "finished",
+  "stopReason": null,
+  "queue": [
+    {
+      "issue": {
+        "key": "AaKdgRXJNO9n1_zxhwSz",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "file": "test/app.param.js",
+        "line": 13
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXJNO9n1_zxhwSz",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.isNaN` over `isNaN`.",
+          "file": "test/app.param.js",
+          "line": 13
+        },
+        "baseSha": "7404e0f12077a543c7db8621056344df1d6e105d",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwSz-1",
+        "branch": "chowkidar/S7773-1_zxhwSz-1",
+        "fixSummary": "I changed `isNaN(id)` to `Number.isNaN(id)` on line 13 of `test/app.param.js`. The edit matched the same text twice, but the tool reports it applied to line 13. Nothing else was touched, and I did not run tests or lint, per the instructions.",
+        "headSha": "669caa719aa72d5ee3bcc8601319f2493c59c579",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (8s)\n\n\n(node:16204) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 10,
+        "prUrl": "https://github.com/Arzentavis/express/pull/10",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "669caa719aa72d5ee3bcc8601319f2493c59c579",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "f69253db6115c257bc886e30d462127e642a8cbe",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:30:24.713Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXJNO9n1_zxhwS0",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "file": "test/app.param.js",
+        "line": 45
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXJNO9n1_zxhwS0",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.isNaN` over `isNaN`.",
+          "file": "test/app.param.js",
+          "line": 45
+        },
+        "baseSha": "f69253db6115c257bc886e30d462127e642a8cbe",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwS0-1",
+        "branch": "chowkidar/S7773-1_zxhwS0-1",
+        "fixSummary": "I changed `isNaN(id)` to `Number.isNaN(id)` on line 45 of `test/app.param.js`. The `id` there is already converted with `Number(id)`, so behaviour is unchanged. I did not run any tests or lint, per your instructions.",
+        "headSha": "a8d0a9e0bc1690b808b807d527ec15fce9aaa248",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (7s)\n\n\n(node:30224) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 11,
+        "prUrl": "https://github.com/Arzentavis/express/pull/11",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "a8d0a9e0bc1690b808b807d527ec15fce9aaa248",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "2edf7657e9e7195dce57f6883dc949c285a1b714",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:32:52.674Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRWtNO9n1_zxhwSk",
+        "rule": "javascript:S2871",
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "file": "test/app.router.js",
+        "line": 308
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRWtNO9n1_zxhwSk",
+          "rule": "javascript:S2871",
+          "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+          "file": "test/app.router.js",
+          "line": 308
+        },
+        "baseSha": "2edf7657e9e7195dce57f6883dc949c285a1b714",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S2871-1_zxhwSk-1",
+        "branch": "chowkidar/S2871-1_zxhwSk-1",
+        "fixSummary": "I changed line 308 of `test/app.router.js` so `Object.keys(req.params).sort()` now passes `(a, b) => a.localeCompare(b)` as its compare function. Nothing else on the line or in the file changed, and I did not run tests or lint.",
+        "headSha": "4124126c15d4bc39d5e5b8f0f8772d9098d6d9d0",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:59684) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 12,
+        "prUrl": "https://github.com/Arzentavis/express/pull/12",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "4124126c15d4bc39d5e5b8f0f8772d9098d6d9d0",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "522e72510674d5799a87a1da7f63960f69c03d9f",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:35:09.734Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRWtNO9n1_zxhwSl",
+        "rule": "javascript:S2871",
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "file": "test/app.router.js",
+        "line": 324
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRWtNO9n1_zxhwSl",
+          "rule": "javascript:S2871",
+          "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+          "file": "test/app.router.js",
+          "line": 324
+        },
+        "baseSha": "522e72510674d5799a87a1da7f63960f69c03d9f",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S2871-1_zxhwSl-1",
+        "branch": "chowkidar/S2871-1_zxhwSl-1",
+        "fixSummary": "I changed line 324 of `test/app.router.js` to `var keys = Object.keys(req.params).sort(function (a, b) { return a.localeCompare(b) });`. The edit tool reported one change on line 324 (+1 -1). The same text also appears in other tests, but the tool reported that it changed only line 324, and I did not run tests or lint.",
+        "headSha": "81d86505b0cc434bb790f4e2d7a9aa3919901dd4",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (8s)\n\n\n(node:11768) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 13,
+        "prUrl": "https://github.com/Arzentavis/express/pull/13",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "81d86505b0cc434bb790f4e2d7a9aa3919901dd4",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "23c061906681188f36842596b19e911044274c6c",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:37:39.530Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRWtNO9n1_zxhwSm",
+        "rule": "javascript:S2871",
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "file": "test/app.router.js",
+        "line": 340
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRWtNO9n1_zxhwSm",
+          "rule": "javascript:S2871",
+          "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+          "file": "test/app.router.js",
+          "line": 340
+        },
+        "baseSha": "23c061906681188f36842596b19e911044274c6c",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S2871-1_zxhwSm-1",
+        "branch": "chowkidar/S2871-1_zxhwSm-1",
+        "fixSummary": "I changed line 340 of `test/app.router.js` so the keys sort with `.sort(function (a, b) { return a.localeCompare(b) })`, which is the compare function SonarQube asked for. Behaviour is unchanged for these numeric index keys, and I ran no tests or lint, as instructed.",
+        "headSha": "e5c0fcc3003221b7d05eda24ed8f48f903c46c16",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:33308) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 14,
+        "prUrl": "https://github.com/Arzentavis/express/pull/14",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "e5c0fcc3003221b7d05eda24ed8f48f903c46c16",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "9ce320d0ec0d480563291527451f08c35000bcb5",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:40:12.419Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRWtNO9n1_zxhwSn",
+        "rule": "javascript:S2871",
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "file": "test/app.router.js",
+        "line": 356
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRWtNO9n1_zxhwSn",
+          "rule": "javascript:S2871",
+          "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+          "file": "test/app.router.js",
+          "line": 356
+        },
+        "baseSha": "9ce320d0ec0d480563291527451f08c35000bcb5",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S2871-1_zxhwSn-1",
+        "branch": "chowkidar/S2871-1_zxhwSn-1",
+        "fixSummary": "I changed line 356 of `test/app.router.js` so the `Object.keys(req.params).sort()` call now uses `(a, b) => a.localeCompare(b)` as its comparator. The keys are strings, so this sorts them alphabetically as SonarQube asks, and the rest of the line and file is untouched. I did not run the tests or lint, as instructed.",
+        "headSha": "95aa4da28480d50f88dfd6d0d64865b83807ad59",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:35588) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 15,
+        "prUrl": "https://github.com/Arzentavis/express/pull/15",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "95aa4da28480d50f88dfd6d0d64865b83807ad59",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "60f33f99b60b033baca959baab0310137bab832a",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:43:01.778Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRWtNO9n1_zxhwSo",
+        "rule": "javascript:S2871",
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "file": "test/app.router.js",
+        "line": 372
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRWtNO9n1_zxhwSo",
+          "rule": "javascript:S2871",
+          "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+          "file": "test/app.router.js",
+          "line": 372
+        },
+        "baseSha": "60f33f99b60b033baca959baab0310137bab832a",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S2871-1_zxhwSo-1",
+        "branch": "chowkidar/S2871-1_zxhwSo-1",
+        "fixSummary": "I changed line 372 of `test/app.router.js` so `Object.keys(req.params).sort()` now passes `function (a, b) { return a.localeCompare(b); }` to `sort()`. The keys are strings (`\"0\"`, `\"1\"`), so `localeCompare` is the right comparator. Nothing else was edited, and I did not run tests or lint, as requested.",
+        "headSha": "5f4c0c63f699f0717031c3813c1da138c2cd99a5",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (5s)\n\n\n(node:54028) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 16,
+        "prUrl": "https://github.com/Arzentavis/express/pull/16",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "5f4c0c63f699f0717031c3813c1da138c2cd99a5",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "51e023dfd1e5ccd96b636728ed62de0098e26fd2",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:45:14.929Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRWtNO9n1_zxhwSp",
+        "rule": "javascript:S2871",
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "file": "test/app.router.js",
+        "line": 388
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRWtNO9n1_zxhwSp",
+          "rule": "javascript:S2871",
+          "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+          "file": "test/app.router.js",
+          "line": 388
+        },
+        "baseSha": "51e023dfd1e5ccd96b636728ed62de0098e26fd2",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S2871-1_zxhwSp-1",
+        "branch": "chowkidar/S2871-1_zxhwSp-1",
+        "fixSummary": "I changed line 388 of `test/app.router.js` so `Object.keys(req.params).sort()` now passes the compare function `function (a, b) { return a.localeCompare(b); }`. The keys are strings, so this is the text form of the fix; nothing else on the line or in the file changed. I did not run tests or lint, as requested.",
+        "headSha": "5d602f37da12b6b987a9d32b5aa2cd98679daa16",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:40000) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 17,
+        "prUrl": "https://github.com/Arzentavis/express/pull/17",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "5d602f37da12b6b987a9d32b5aa2cd98679daa16",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "17ffe7affa27b995adee2a15e31857089726975e",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:47:42.539Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRWtNO9n1_zxhwSq",
+        "rule": "javascript:S2871",
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "file": "test/app.router.js",
+        "line": 412
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRWtNO9n1_zxhwSq",
+          "rule": "javascript:S2871",
+          "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+          "file": "test/app.router.js",
+          "line": 412
+        },
+        "baseSha": "17ffe7affa27b995adee2a15e31857089726975e",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S2871-1_zxhwSq-1",
+        "branch": "chowkidar/S2871-1_zxhwSq-1",
+        "fixSummary": "I changed line 412 of `test/app.router.js` so that `Object.keys(req.params).sort()` now passes a `localeCompare` comparator: `(a, b) => a.localeCompare(b)`. The keys are strings, so this sorts them alphabetically as SonarQube asked, and the rest of the line and file is unchanged. I did not run any tests or lint; the Verifier will check it.",
+        "headSha": "0aa613bfd66034c91d075b96eceaae5c6872ff53",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:40240) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 18,
+        "prUrl": "https://github.com/Arzentavis/express/pull/18",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "0aa613bfd66034c91d075b96eceaae5c6872ff53",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "f189a2f87a8ca22738dc34f3e812aae32c12b78e",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:49:55.044Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXHNO9n1_zxhwSx",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/req.get.js",
+        "line": 32
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXHNO9n1_zxhwSx",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/req.get.js",
+          "line": 32
+        },
+        "baseSha": "f189a2f87a8ca22738dc34f3e812aae32c12b78e",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwSx-1",
+        "branch": "chowkidar/S5332-1_zxhwSx-1",
+        "fixSummary": "I changed `http://foobar.com` to `https://foobar.com` on line 32 (the `.set('Referrer', …)` value) and on line 33 (the matching `.expect(…)` value) in `test/req.get.js`. Both occurrences were the only ones in that file, and no other lines, files or commands were touched.",
+        "headSha": "88551c8e2edf632cdaed1cb68778945ad245cb52",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (7s)\n\n\n(node:6392) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 19,
+        "prUrl": "https://github.com/Arzentavis/express/pull/19",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "88551c8e2edf632cdaed1cb68778945ad245cb52",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "60ef409e9ff7c77b21b1e45c79e02183e0d8fec5",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:52:06.742Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXHNO9n1_zxhwSy",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/req.get.js",
+        "line": 33
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXHNO9n1_zxhwSy",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/req.get.js",
+          "line": 33
+        },
+        "baseSha": "60ef409e9ff7c77b21b1e45c79e02183e0d8fec5",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:54:58.373Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXCNO9n1_zxhwSv",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.NaN` over `NaN`.",
+        "file": "test/res.cookie.js",
+        "line": 74
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXCNO9n1_zxhwSv",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.NaN` over `NaN`.",
+          "file": "test/res.cookie.js",
+          "line": 74
+        },
+        "baseSha": "60ef409e9ff7c77b21b1e45c79e02183e0d8fec5",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwSv-1",
+        "branch": "chowkidar/S7773-1_zxhwSv-1",
+        "fixSummary": "I changed line 74 of `test/res.cookie.js` from `new Date(NaN)` to `new Date(Number.NaN)`, which addresses SonarQube S7773. No other lines, assertions or files were touched, and I did not run any tests or lint, as requested.",
+        "headSha": "bd353443614db5f28fdde6fee3bc05dab3996a04",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (7s)\n\n\n(node:15720) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 20,
+        "prUrl": "https://github.com/Arzentavis/express/pull/20",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "bd353443614db5f28fdde6fee3bc05dab3996a04",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "3cb553afa15f92bed63b7d421ff0cc5de388fb16",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:55:00.861Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwS2",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 14
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwS2",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 14
+        },
+        "baseSha": "3cb553afa15f92bed63b7d421ff0cc5de388fb16",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwS2-1",
+        "branch": "chowkidar/S5332-1_zxhwS2-1",
+        "fixSummary": "I fixed the SonarQube S5332 issue at `test/res.location.js` line 14 by changing `http://google.com/` to `https://google.com/`. I made the same change to the matching expectation on line 19 inside the same test (\"should set the header\"), so the assertion still matches the input. No other file, line count or test was touched, and I did not run any checks, as requested.",
+        "headSha": "4133c38eb3f65981f1468ad8bef064fadc5f14a2",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (8s)\n\n\n(node:49384) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 21,
+        "prUrl": "https://github.com/Arzentavis/express/pull/21",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "4133c38eb3f65981f1468ad8bef064fadc5f14a2",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "356307aa778aec5089b1d623c20d2edd1d4a8487",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T16:57:30.714Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwS3",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 19
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwS3",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 19
+        },
+        "baseSha": "356307aa778aec5089b1d623c20d2edd1d4a8487",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:00:17.437Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwS4",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 27
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwS4",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 27
+        },
+        "baseSha": "356307aa778aec5089b1d623c20d2edd1d4a8487",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwS4-1",
+        "branch": "chowkidar/S5332-1_zxhwS4-1",
+        "fixSummary": "I changed `http://google.com` to `https://google.com` in test/res.location.js, on line 27 (the `res.location(...)` call) and line 32 (the matching `Location` expectation). Both were the same address with no trailing slash, so input and expected output still match. No tests or other commands were run, as requested.",
+        "headSha": "ac370770fde2ae4f4e4b417ea64fb84111b425c6",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:54256) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 22,
+        "prUrl": "https://github.com/Arzentavis/express/pull/22",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "ac370770fde2ae4f4e4b417ea64fb84111b425c6",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "4bf30d889b555e56954a19c09e93755e5bedb912",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:00:19.317Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwS5",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 32
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwS5",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 32
+        },
+        "baseSha": "4bf30d889b555e56954a19c09e93755e5bedb912",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:02:34.959Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwS6",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 115
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwS6",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 115
+        },
+        "baseSha": "4bf30d889b555e56954a19c09e93755e5bedb912",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwS6-1",
+        "branch": "chowkidar/S5332-1_zxhwS6-1",
+        "fixSummary": "I changed the two `http://google.com/` addresses in the \"should accept an instance of URL\" test in `test/res.location.js` to `https://google.com/`: the `new URL(...)` argument on line 115 and the expected `Location` header on line 120. The other `http://` addresses are in different tests, so I left them alone. I did not run tests or lint.",
+        "headSha": "68564e14cf22734f930fafbfb5724118fc640ba2",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (5s)\n\n\n(node:48792) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 23,
+        "prUrl": "https://github.com/Arzentavis/express/pull/23",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "68564e14cf22734f930fafbfb5724118fc640ba2",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "ed24e96b6ce90f9d48324e06c48c4eb6dccd131f",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:02:36.781Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwS7",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 120
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwS7",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 120
+        },
+        "baseSha": "ed24e96b6ce90f9d48324e06c48c4eb6dccd131f",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:05:01.582Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwS8",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 198
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwS8",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 198
+        },
+        "baseSha": "ed24e96b6ce90f9d48324e06c48c4eb6dccd131f",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwS8-1",
+        "branch": "chowkidar/S5332-1_zxhwS8-1",
+        "fixSummary": "I changed `http://` to `https://` on lines 198 and 199 of `test/res.location.js`, in the \"should not encode urls in such a way that they can bypass redirect allow lists\" test. The diff shows only those two lines changed (+2 −2).\n\nI left the identical-looking addresses in other tests unchanged, since the request limited the edit to the same test. I did not run tests or lint, as instructed.",
+        "headSha": "bea0b1f37107146cfc0956e2ccffbdc07f4367f0",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (7s)\n\n\n(node:58736) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 24,
+        "prUrl": "https://github.com/Arzentavis/express/pull/24",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "bea0b1f37107146cfc0956e2ccffbdc07f4367f0",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "591012e8ecb786fa29064f2a370842bb801e09d3",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:05:03.979Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwS9",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 199
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwS9",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 199
+        },
+        "baseSha": "591012e8ecb786fa29064f2a370842bb801e09d3",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:07:38.524Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwS-",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 209
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwS-",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 209
+        },
+        "baseSha": "591012e8ecb786fa29064f2a370842bb801e09d3",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwS--1",
+        "branch": "chowkidar/S5332-1_zxhwS--1",
+        "fixSummary": "I changed `HTTP://` to `HTTPS://` on lines 209 and 210 of `test/res.location.js`, in the input and expected values of the \"should not be case sensitive\" test. The SonarQube issue was on line 209. Those were the only two occurrences of that exact address; the other `http://` addresses in the file are different strings and were left alone. I did not run any tests or lint, as instructed.",
+        "headSha": "29c476f5a29e14496604f87bb2520cd1426f662a",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (7s)\n\n\n(node:44272) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 25,
+        "prUrl": "https://github.com/Arzentavis/express/pull/25",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "29c476f5a29e14496604f87bb2520cd1426f662a",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "56f6ae70c3736ed6e8c084149017775cc02403e5",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:07:41.514Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwS_",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 210
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwS_",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 210
+        },
+        "baseSha": "56f6ae70c3736ed6e8c084149017775cc02403e5",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:10:27.255Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwTA",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 253
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwTA",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 253
+        },
+        "baseSha": "56f6ae70c3736ed6e8c084149017775cc02403e5",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwTA-1",
+        "branch": "chowkidar/S5332-1_zxhwTA-1",
+        "fixSummary": "I changed `http://` to `https://` on lines 253 and 254 of `test/res.location.js`, in the \"should escape header splitting for old node versions\" test. The input and expected address are the same string, so they still match. I left lines 275 and 276 alone because they use a different address. I did not run any tests or lint, per your instructions.",
+        "headSha": "4f5655958d972a68b47af39dd574aba58cc6417c",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (7s)\n\n\n(node:48400) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 26,
+        "prUrl": "https://github.com/Arzentavis/express/pull/26",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "4f5655958d972a68b47af39dd574aba58cc6417c",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "99d50b9d3438b373840e83c95678666404a00212",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:10:29.601Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwTB",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 254
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwTB",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 254
+        },
+        "baseSha": "99d50b9d3438b373840e83c95678666404a00212",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:12:59.226Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwTC",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 275
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwTC",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 275
+        },
+        "baseSha": "99d50b9d3438b373840e83c95678666404a00212",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwTC-1",
+        "branch": "chowkidar/S5332-1_zxhwTC-1",
+        "fixSummary": "I changed `http://` to `https://` on line 275 (the request address) and line 276 (the expected redirect), both in the \"should encode unicode correctly even with a bad host\" test in `test/res.location.js`. The backslashes and everything else on those lines are unchanged, and no other line was touched.\n\nThe edit tool reported an inexact match (newline normalization), though the diff summary shows just the two lines changed. I didn't run the tests, as requested, so the Verifier should check the line endings.",
+        "headSha": "ab2c2782b684ec1c7104b62fd2d3b649f79ae306",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (8s)\n\n\n(node:18656) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 27,
+        "prUrl": "https://github.com/Arzentavis/express/pull/27",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "ab2c2782b684ec1c7104b62fd2d3b649f79ae306",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "3aa0c992327adc6f54ba65f15a4a77525a28fab4",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:13:02.408Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRXMNO9n1_zxhwTD",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.location.js",
+        "line": 276
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRXMNO9n1_zxhwTD",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.location.js",
+          "line": 276
+        },
+        "baseSha": "3aa0c992327adc6f54ba65f15a4a77525a28fab4",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:15:47.363Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwST",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 13
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwST",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 13
+        },
+        "baseSha": "3aa0c992327adc6f54ba65f15a4a77525a28fab4",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwST-1",
+        "branch": "chowkidar/S5332-1_zxhwST-1",
+        "fixSummary": "I changed `http://google.com` to `https://google.com` on line 13 of `test/res.redirect.js`, the `res.redirect` call in the \"should default to a 302 redirect\" test. That address appears nowhere else in that test, so no other line changed. I did not run tests or lint, per your instructions.",
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": {
+          "step": "fixer_commit",
+          "reasons": [
+            {
+              "text": "Not allowed in a protected folder: test/res.redirect.js:13 changes an address in only one place of a test",
+              "retryable": false
+            }
+          ]
+        },
+        "skipped": null,
+        "revert": null,
+        "outcome": "rejected"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:15:50.326Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSU",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 18
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSU",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 18
+        },
+        "baseSha": "3aa0c992327adc6f54ba65f15a4a77525a28fab4",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwSU-1",
+        "branch": "chowkidar/S5332-1_zxhwSU-1",
+        "fixSummary": "I changed `http://google.com` to `https://google.com` on line 18 (the `.expect('location', …)` assertion) and on line 13 (the `res.redirect(...)` call) in the same test, \"should default to a 302 redirect\". The edit diff shows just those two lines changed. I did not run tests or lint, as instructed.",
+        "headSha": "ecd2a8b030705e3a19fa77fc3316d03a7d4bae11",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (7s)\n\n\n(node:40764) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 28,
+        "prUrl": "https://github.com/Arzentavis/express/pull/28",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "ecd2a8b030705e3a19fa77fc3316d03a7d4bae11",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "89378864ae13cc66d95c739660739b023424e0e2",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:16:34.905Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSV",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 54
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSV",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 54
+        },
+        "baseSha": "89378864ae13cc66d95c739660739b023424e0e2",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwSV-1",
+        "branch": "chowkidar/S5332-1_zxhwSV-1",
+        "fixSummary": "I changed the `http://google.com` address to `https://google.com` in the \"should set the response status\" test in `test/res.redirect.js`, on line 54 (the redirect call) and line 59 (its Location expectation). Nothing else was edited, and I did not run any checks, as requested.",
+        "headSha": "d4bf0ad01e6b848f9beebb770914163fd84d533b",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (7s)\n\n\n(node:28304) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 29,
+        "prUrl": "https://github.com/Arzentavis/express/pull/29",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "d4bf0ad01e6b848f9beebb770914163fd84d533b",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "d008f3053fdf1587f082d0a3b461ed76be555d54",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:19:05.711Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSW",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 59
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSW",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 59
+        },
+        "baseSha": "d008f3053fdf1587f082d0a3b461ed76be555d54",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:21:44.260Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSX",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 69
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSX",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 69
+        },
+        "baseSha": "d008f3053fdf1587f082d0a3b461ed76be555d54",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwSX-1",
+        "branch": "chowkidar/S5332-1_zxhwSX-1",
+        "fixSummary": "I changed the `http://google.com` address to `https://google.com` on line 69 and on line 75 in the same HEAD test (`should ignore the body`), in `test/res.redirect.js`. The edit touched only those two lines, and I did not run any tests or lint.",
+        "headSha": "17958c51ed796cc5dd614c30eccfbf2c43080f59",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (7s)\n\n\n(node:54828) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 30,
+        "prUrl": "https://github.com/Arzentavis/express/pull/30",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "17958c51ed796cc5dd614c30eccfbf2c43080f59",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "37ca7f0a710ce32823e95ad3bbe8010c5f75a2a7",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:21:47.043Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSY",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 75
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSY",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 75
+        },
+        "baseSha": "37ca7f0a710ce32823e95ad3bbe8010c5f75a2a7",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:24:21.634Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSZ",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 86
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSZ",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 86
+        },
+        "baseSha": "37ca7f0a710ce32823e95ad3bbe8010c5f75a2a7",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwSZ-1",
+        "branch": "chowkidar/S5332-1_zxhwSZ-1",
+        "fixSummary": "I changed `http://google.com` to `https://google.com` on line 86 of `test/res.redirect.js`, plus the two other occurrences in the same test \"should respond with html\" (lines 93 and 94: the `Location` expectation and the expected body text). The diff shows exactly those three lines changed (+3 −3). I did not run tests or lint, as instructed.",
+        "headSha": "a4582fa93ed14a9418e399ec86788bad43b46c3d",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (3s)\n\n\n(node:46064) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 31,
+        "prUrl": "https://github.com/Arzentavis/express/pull/31",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "a4582fa93ed14a9418e399ec86788bad43b46c3d",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "c74b5cdf71191f1a61d6b24d2ceeb84cda8aafbb",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:24:24.428Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSa",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 93
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSa",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 93
+        },
+        "baseSha": "c74b5cdf71191f1a61d6b24d2ceeb84cda8aafbb",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:26:47.133Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSb",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 135
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSb",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 135
+        },
+        "baseSha": "c74b5cdf71191f1a61d6b24d2ceeb84cda8aafbb",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwSb-1",
+        "branch": "chowkidar/S5332-1_zxhwSb-1",
+        "fixSummary": "I changed `http://google.com` to `https://google.com` on line 135 of `test/res.redirect.js`. I also changed the two matching expectations in the same test (\"should include the redirect type\", lines 142 and 143) so the expected `Location` and body still match the redirect. I did not run tests or lint, per your instructions.",
+        "headSha": "8c3244ce8691563ab501d28df9a9225897f29d34",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:50844) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 32,
+        "prUrl": "https://github.com/Arzentavis/express/pull/32",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "8c3244ce8691563ab501d28df9a9225897f29d34",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "c894bfd1dd5444e854e896fbeabe8a07738402ef",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:26:48.912Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSc",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 142
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSc",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 142
+        },
+        "baseSha": "c894bfd1dd5444e854e896fbeabe8a07738402ef",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:29:01.137Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSd",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 152
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSd",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 152
+        },
+        "baseSha": "c894bfd1dd5444e854e896fbeabe8a07738402ef",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwSd-1",
+        "branch": "chowkidar/S5332-1_zxhwSd-1",
+        "fixSummary": "I changed `http://google.com` to `https://google.com` on lines 152, 159 and 160 of `test/res.redirect.js`, all inside the test \"should respond with text\". The request asked for only the flagged line plus identical addresses in that same test, so I left the other `http://google.com` occurrences in later tests unchanged. I did not run any tests or lint, as requested.",
+        "headSha": "d9930db3a04b674acf96c803a082ac7a09dc6f0f",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (5s)\n\n\n(node:25412) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 33,
+        "prUrl": "https://github.com/Arzentavis/express/pull/33",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "d9930db3a04b674acf96c803a082ac7a09dc6f0f",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "50c9377537b946495aaa7d17a1376efa3d862431",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:29:02.939Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSe",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 159
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSe",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 159
+        },
+        "baseSha": "50c9377537b946495aaa7d17a1376efa3d862431",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:31:38.604Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSf",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 183
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSf",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 183
+        },
+        "baseSha": "50c9377537b946495aaa7d17a1376efa3d862431",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwSf-1",
+        "branch": "chowkidar/S5332-1_zxhwSf-1",
+        "fixSummary": "I changed the `http://google.com` address to `https://google.com` in `test/res.redirect.js`, inside the test \"should include the redirect type\" (lines 183, 190 and 191). That is the redirect target on line 183 and the expected Location and body text that match it.\n\nThe other `http://google.com` occurrences (lines 200 and 207) sit in a different test, so I left them alone. I did not run tests or lint, as instructed.",
+        "headSha": "2668b30a2f556db75ebe8b6035581011a66565bf",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:57252) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 34,
+        "prUrl": "https://github.com/Arzentavis/express/pull/34",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "2668b30a2f556db75ebe8b6035581011a66565bf",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "7fa93c65abcf47b6f3d339f7ec3cada15b2cbf73",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:31:40.411Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSg",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 190
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSg",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 190
+        },
+        "baseSha": "7fa93c65abcf47b6f3d339f7ec3cada15b2cbf73",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:34:04.718Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSh",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 200
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSh",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 200
+        },
+        "baseSha": "7fa93c65abcf47b6f3d339f7ec3cada15b2cbf73",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S5332-1_zxhwSh-1",
+        "branch": "chowkidar/S5332-1_zxhwSh-1",
+        "fixSummary": "I changed `http://google.com` to `https://google.com` on line 200 (the `res.redirect` call) and on line 207 (the expected `location` header) in `test/res.redirect.js`. Those are the only two places in the file with that address; the other `http://` matches use `example.com` and were left alone. I did not run any tests or lint, as instructed.",
+        "headSha": "ca6b6e3f77aace933929b0b559bd5bee71d4eda8",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:8220) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 35,
+        "prUrl": "https://github.com/Arzentavis/express/pull/35",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "ca6b6e3f77aace933929b0b559bd5bee71d4eda8",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "3d66aff096dfbebba58db50631b0317a10183572",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:34:06.713Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRViNO9n1_zxhwSi",
+        "rule": "javascript:S5332",
+        "message": "Using http protocol is insecure. Use https instead.",
+        "file": "test/res.redirect.js",
+        "line": 207
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRViNO9n1_zxhwSi",
+          "rule": "javascript:S5332",
+          "message": "Using http protocol is insecure. Use https instead.",
+          "file": "test/res.redirect.js",
+          "line": 207
+        },
+        "baseSha": "3d66aff096dfbebba58db50631b0317a10183572",
+        "worktree": null,
+        "branch": null,
+        "fixSummary": null,
+        "headSha": null,
+        "tests": null,
+        "prNumber": null,
+        "prUrl": null,
+        "gate": null,
+        "mergeSha": null,
+        "issueStatusOnMain": null,
+        "rejection": null,
+        "skipped": "The issue was already FIXED before the fix started",
+        "revert": null,
+        "outcome": "skipped"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:36:12.891Z"
+    },
+    {
+      "issue": {
+        "key": "AaKdgRWxNO9n1_zxhwSu",
+        "rule": "javascript:S7773",
+        "message": "Prefer `Number.NaN` over `NaN`.",
+        "file": "test/res.status.js",
+        "line": 196
+      },
+      "result": {
+        "runId": "2026-12-22-6",
+        "issue": {
+          "key": "AaKdgRWxNO9n1_zxhwSu",
+          "rule": "javascript:S7773",
+          "message": "Prefer `Number.NaN` over `NaN`.",
+          "file": "test/res.status.js",
+          "line": 196
+        },
+        "baseSha": "3d66aff096dfbebba58db50631b0317a10183572",
+        "worktree": "C:\\Users\\arka9\\express-chowkidar\\S7773-1_zxhwSu-1",
+        "branch": "chowkidar/S7773-1_zxhwSu-1",
+        "fixSummary": "I changed line 196 of `test/res.status.js` from `res.status(NaN)` to `res.status(Number.NaN)`, which is the only edit. The test's name and assertion are untouched, and no other file, command or test was run, as requested.",
+        "headSha": "7f4a4b8e1fb4a3880c88d3c69ede5854a78069a3",
+        "tests": {
+          "passed": true,
+          "summary": "exit code 0\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (4s)\n\n\n(node:38576) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        "prNumber": 36,
+        "prUrl": "https://github.com/Arzentavis/express/pull/36",
+        "gate": {
+          "status": "OK",
+          "analysedCommit": "7f4a4b8e1fb4a3880c88d3c69ede5854a78069a3",
+          "sameRuleIssues": 0
+        },
+        "mergeSha": "bee14fd60a9d03321d1534e7e3a672dacbbba77e",
+        "issueStatusOnMain": "FIXED",
+        "rejection": null,
+        "skipped": null,
+        "revert": null,
+        "outcome": "merged"
+      },
+      "error": null,
+      "startedAt": "2026-12-22T17:36:14.671Z"
+    }
+  ],
+  "until": "2026-12-22T22:59:25.622Z",
+  "polls": 23,
+  "lastPollAt": "2026-12-22T22:55:07.879Z",
+  "eligibleOpen": 0
+}
