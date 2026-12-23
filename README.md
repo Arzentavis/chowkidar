@@ -65,6 +65,26 @@ Chowkidar is a team of four [Omega](https://github.com/future-agi/omega) agents:
 - **The 6-hour run fixed nothing after its first 70 minutes.** The last fix finished at 23:09 IST. After that the queue was empty and Scout polled.
 - **We have not seen a real usage-limit outage.** The code handles one, and [we tested it](tests/outage.test.ts) with simulated services.
 
+## Built during the event
+
+We built everything in this repo on 22 and 23 Dec 2026. The target is a fork we made on 22 Dec.
+
+## AI tools used
+
+- **Tirion** wrote all the code.
+  - Chowkidar itself: Claude Opus 5.6.
+  - The fixer, pull requests 1 to 7: Claude Opus 5.6.
+  - The fixer, pull requests 8 to 36, which include the whole 6-hour run: Claude Haiku 5.5 at low effort.
+  - The wording of the morning report: Claude Opus 5.6.
+- **Claude** helped with planning, review, account setup in the browser and drafting documents.
+- **By hand:** **[TODO: TEAM TO FILL IN]**
+
+## Team
+
+- **Arka Prabha Bauri.** What I did: **[TODO: ARKA TO FILL IN]**
+- **Aryan Raj.** What I did: **[TODO: ARYAN TO FILL IN]**
+- **Akash Deep.** What I did: **[TODO: AKASH TO FILL IN]**
+
 ## What it will and won't do
 
 A fix is merged only if **all** of these hold:
