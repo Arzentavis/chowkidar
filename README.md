@@ -1,8 +1,52 @@
 # Chowkidar
 
-Chowkidar ("night watchman") fixes SonarQube Cloud issues in a GitHub repo while you sleep. Each fix gets its own pull request, and a report is waiting in the morning.
+Chowkidar, a night watchman for SonarQube debt.
 
-It is a team of four [Omega](https://github.com/future-agi/omega) agents:
+- **Repo:** https://github.com/Arzentavis/chowkidar
+- **SonarQube Cloud project:** https://sonarcloud.io/project/overview?id=Arzentavis_chowkidar
+- **Target repo, all pull requests:** https://github.com/Arzentavis/express/pulls?q=is%3Apr
+- **Demo video:** **[TODO: ADD VIDEO LINK]**
+
+## Judge this in 60 seconds
+
+**The 6-hour run.** It started on 22 Dec 2026 at 21:59 IST and ended on 23 Dec at 04:32 IST. That is 6 h 32 min unattended, with 23 Scout polls.
+
+| Tried | Merged | Rejected | Reverted | Skipped |
+| ---: | ---: | ---: | ---: | ---: |
+| 28 | 27 | 1 | 0 | 15 |
+
+The 15 skipped issues had already been cleared by a neighbouring fix. Evidence: [steps.log](runs/2026-12-22-6/steps.log) and [report.md](runs/2026-12-22-6/report.md). The report says 22:00 to 04:29, because it leaves out the startup checks and the writing of the report.
+
+**The target.** We ran it on our fork of expressjs/express, which has 1,290 tests. Over all our runs it opened 36 pull requests. All 36 are merged, each with a green SonarQube quality gate. A rejected fix never got a pull request.
+
+**SonarQube Cloud counts for the [fork](https://sonarcloud.io/project/overview?id=Arzentavis_express):**
+
+| | First scan, 22 Dec 16:56 IST | After the run |
+| --- | ---: | ---: |
+| Security | 46 | 14 |
+| Reliability | 29 | 9 |
+| Maintainability | 12 | 0 |
+
+**Our own repo.** The first scan of Chowkidar found 7 security issues. Now there are 0, and the gate is Passed.
+
+**Pull the plug.** We cut one run off three times: twice while Tirion was writing a fix, and once just after a merge. Each time it carried on from the last checkpoint. Both fixes were merged once. Look for `carrying on from the last checkpoint` in [steps.log](runs/2026-12-22-5/steps.log).
+
+To repeat it without any accounts, run the tests that kill a real process inside each agent. The outside services are simulated:
+
+```powershell
+npm.cmd ci
+node --test tests/resume.test.ts tests/team.test.ts
+```
+
+To repeat it for real, [set it up](#set-up) and run `node dist\cli.js run --again`. End the process when `steps.log` shows `fixer_fix: started`. Then run `node dist\cli.js run`.
+
+## How the two tools work together
+
+- **Tirion** writes every code change.
+- **SonarQube** finds the issues and checks each fix. Nothing merges until SonarQube passes it.
+- **Omega** runs the team, the handoffs and the resume. The details are in [What Omega does here](#what-omega-does-here).
+
+Chowkidar is a team of four [Omega](https://github.com/future-agi/omega) agents:
 
 | Agent | What it does | Hands off to | Uses an LLM? |
 | --- | --- | --- | --- |
