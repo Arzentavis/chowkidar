@@ -5,7 +5,7 @@ Chowkidar, a night watchman for SonarQube debt.
 - **Repo:** https://github.com/Arzentavis/chowkidar
 - **SonarQube Cloud project:** https://sonarcloud.io/project/overview?id=Arzentavis_chowkidar
 - **Target repo, all pull requests:** https://github.com/Arzentavis/express/pulls?q=is%3Apr
-- **Demo video:** **[TODO: ADD VIDEO LINK]**
+- **Demo video:** **https://youtu.be/R4W9VK_bweU**
 
 ## Judge this in 60 seconds
 
@@ -15,11 +15,13 @@ Chowkidar, a night watchman for SonarQube debt.
 | ---: | ---: | ---: | ---: | ---: |
 | 28 | 27 | 1 | 0 | 15 |
 
+Scout's first poll found 43 eligible issues. All 43 are accounted for: 27 merged, 1 rejected, and 15 that needed no pull request because a neighbouring fix had already cleared them. The one rejected fix changed an address at line 13 of test/res.redirect.js but not at line 18, so the Verifier refused it. Pull request #28 then changed both.
+
 The 15 skipped issues had already been cleared by a neighbouring fix. Evidence: [steps.log](runs/2026-12-22-6/steps.log) and [report.md](runs/2026-12-22-6/report.md). The report says 22:00 to 04:29, because it leaves out the startup checks and the writing of the report.
 
 **The target.** We ran it on our fork of expressjs/express, which has 1,290 tests. Over all our runs it opened 36 pull requests. All 36 are merged, each with a green SonarQube quality gate. A rejected fix never got a pull request.
 
-We read all 36 merged pull requests by hand. [N] were correct.
+We read all 36 merged pull requests by hand. All 36 were correct.
 
 **SonarQube Cloud counts for the [fork](https://sonarcloud.io/project/overview?id=Arzentavis_express):**
 
@@ -78,7 +80,7 @@ We built everything in this repo on 22 and 23 Dec 2026. The target is a fork we 
   - The fixer, pull requests 1 to 7: Claude Opus 5.6.
   - The fixer, pull requests 8 to 36, which include the whole 6-hour run: Claude Haiku 5.5 at low effort.
   - The wording of the morning report: Claude Opus 5.6.
-- **Claude** helped with planning, review, account setup in the browser and drafting documents. We drafted the plan, the prompts and the reviews with it, and decided what to accept.
+- **Claude** helped with planning, review, account setup in the browser, drafting documents and editing the demo video. We drafted the plan, the prompts and the reviews with it, and decided what to accept.
 
 By hand, we:
 
