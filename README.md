@@ -99,7 +99,7 @@ Arka Prabha Bauri: It was my laptop, so I did the typing. I installed Tirion and
 
 Aryan Raj: I sat with Arka through the build and worked out the commands and the answers to Tirion's questions with him. In the morning I checked the run log and the report against what GitHub and SonarQube showed, and we committed them. I read pull requests #1 to #18 on the Express fork by hand to check the fixes were right. I recorded the screen clips and the voice for the video, and edited it.
 
-Akash Deep: I worked through the commands and the decisions with Arka and Aryan, and kept an eye on the pull requests and the SonarQube results as they came in. I read pull requests #19 to #36 by hand to check the fixes were right. I followed our README on a second computer and wrote down what was unclear. I wrote the feedback form on Tirion and Omega, and the posts. I opened every link signed out before we submitted.
+Akash Deep: I worked through the commands and the decisions with Arka and Aryan, and kept an eye on the pull requests and the SonarQube results as they came in. I read pull requests #19 to #36 by hand to check the fixes were right. I followed our README on a second computer and wrote down what was unclear. I wrote the feedback form on Tirion and Omega. I opened every link signed out before we submitted.
 
 ## What it will and won't do
 
