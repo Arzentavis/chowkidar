@@ -19,6 +19,8 @@ The 15 skipped issues had already been cleared by a neighbouring fix. Evidence: 
 
 **The target.** We ran it on our fork of expressjs/express, which has 1,290 tests. Over all our runs it opened 36 pull requests. All 36 are merged, each with a green SonarQube quality gate. A rejected fix never got a pull request.
 
+We read all 36 merged pull requests by hand. [N] were correct.
+
 **SonarQube Cloud counts for the [fork](https://sonarcloud.io/project/overview?id=Arzentavis_express):**
 
 | | First scan, 22 Dec 16:56 IST | After the run |
@@ -89,9 +91,13 @@ By hand, we:
 
 ## Team
 
-- **Arka Prabha Bauri.** What I did: **[TODO: ARKA TO FILL IN]**
-- **Aryan Raj.** What I did: **[TODO: ARYAN TO FILL IN]**
-- **Akash Deep.** What I did: **[TODO: AKASH TO FILL IN]**
+We are three students. We built this together in one room, on one laptop, over two days. That is why every commit shows Arka's GitHub account. We read the rules together, picked the idea together, and argued over most of the commands before anyone pressed Enter.
+
+Arka Prabha Bauri: It was my laptop, so I did the typing. I installed Tirion and Omega, made the GitHub repo, and set up SonarQube Cloud and the two tokens. I forked Express and ran its 1,290 tests before we let any agent touch it. I pasted our prompts into Tirion, answered its questions, and read each command before I allowed it to run. I closed the terminal window in the pull-the-plug tests. I started the night run at 21:59 and left the laptop alone until morning.
+
+Aryan Raj: I sat with Arka through the build and worked out the commands and the answers to Tirion's questions with him. In the morning I checked the run log and the report against what GitHub and SonarQube showed, and we committed them. I read pull requests #1 to #18 on the Express fork by hand to check the fixes were right. I recorded the screen clips and the voice for the video, and edited it.
+
+Akash Deep: I worked through the commands and the decisions with Arka and Aryan, and kept an eye on the pull requests and the SonarQube results as they came in. I read pull requests #19 to #36 by hand to check the fixes were right. I followed our README on a second computer and wrote down what was unclear. I wrote the feedback form on Tirion and Omega, and the posts. I opened every link signed out before we submitted.
 
 ## What it will and won't do
 
