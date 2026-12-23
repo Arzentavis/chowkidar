@@ -29,7 +29,7 @@ The 15 skipped issues had already been cleared by a neighbouring fix. Evidence: 
 
 **Our own repo.** The first scan of Chowkidar found 7 security issues. Now there are 0, and the gate is Passed.
 
-**Pull the plug.** We cut one run off three times: twice during the fix step, and once just after a merge. Each time it carried on from the last checkpoint. Both fixes were merged once. Look for `carrying on from the last checkpoint` in [steps.log](runs/2026-12-22-5/steps.log).
+**Pull the plug.** We closed the PowerShell window while a fix was being made. Then we opened a new window and ran `node dist\cli.js run`. The log shows three cuts in that run: two during the fix step, and one just after a merge. Each time it carried on from the last checkpoint. Both fixes were merged once. Look for `carrying on from the last checkpoint` in [steps.log](runs/2026-12-22-5/steps.log).
 
 To repeat it without any accounts, run the tests that kill a real process inside each agent. The outside services are simulated:
 
@@ -38,7 +38,7 @@ npm.cmd ci
 node --test tests/resume.test.ts tests/team.test.ts
 ```
 
-To repeat it for real, [set it up](#set-up) and run `node dist\cli.js run --again`. End the process when `steps.log` shows `fixer_fix: started`. Then run `node dist\cli.js run`.
+To repeat it for real, [set it up](#set-up) and run `node dist\cli.js run --again`. Close the window with the X button when `steps.log` shows `fixer_fix: started`. Then open a new window and run `node dist\cli.js run`.
 
 ## How the two tools work together
 
