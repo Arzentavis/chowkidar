@@ -40,6 +40,10 @@ const PAGE_SIZE = 500;
 const MAX_PAGES = 20;
 const OPEN_STATUSES = "OPEN,CONFIRMED";
 
+export function isOpen(status: string): boolean {
+  return OPEN_STATUSES.split(",").includes(status);
+}
+
 export class SonarClient implements SonarApi {
   private readonly http: JsonClient;
   private readonly projectKey: string;

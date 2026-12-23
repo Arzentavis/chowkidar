@@ -1,4 +1,5 @@
 import type { Limits } from "../config.ts";
+import { isOpen } from "../services/sonar.ts";
 import type { WorkerResult } from "../services/tirion.ts";
 import type { IssueState, QueuedIssue, Verdict } from "../types.ts";
 import { checkMechanicalEdits, describeEdit, mechanicalEdit } from "../verifier/mechanical.ts";
@@ -6,13 +7,11 @@ import { checkDiff, isOpenedFor } from "../verifier/rules.ts";
 import type { Deps } from "../workflow/deps.ts";
 import { must, reject } from "../workflow/state.ts";
 
-const OPEN = new Set(["OPEN", "CONFIRMED"]);
-
 /** Finds the starting commit, and checks the issue is still there. An earlier fix tonight may have solved it or moved it. */
 export async function fixerBase(state: IssueState, deps: Deps): Promise<IssueState> {
   const baseSha = await deps.git.fetchMain();
   const current = await deps.sonar.issue(state.issue.key);
-  if (current === null || !OPEN.has(current.status)) {
+  if (current === null || !isOpen(current.status)) {
     return { ...state, baseSha, skipped: `The issue was already ${current?.status ?? "removed"} before the fix started` };
   }
   const { key, rule, message, file, line } = current;

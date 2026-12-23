@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { scout } from "../src/agents/scout.ts";
+import { reportSummary } from "../src/report/summary.ts";
 import { readJson, writeJsonAtomic } from "../src/services/files.ts";
 import { takeLock } from "../src/workflow/lock.ts";
 import { planNight, runNight, type NightState } from "../src/workflow/night-run.ts";
@@ -49,6 +50,34 @@ describe("a night", () => {
     // The rejected ones are finished for good, so only the two that were not tried are left.
     assert.equal(night.eligibleOpen, 2);
     assert.match(readFileSync(path.join(world.dir, "one", "report.md"), "utf8"), /Eligible issues still open: 2\n/);
+  });
+
+  it("asks SonarQube again about rejected issues before the report, and drops only the cleared one from Needs you", async (t) => {
+    const world = new FakeWorld(tempDir(t), { issues: issues.slice(0, 2), fixGate: "ERROR" });
+    const deps = world.deps("one");
+    const { sonar } = deps;
+    // The first issue is cleared once both fixes have been rejected.
+    const isFixed = (key: string): boolean => key === testIssue(1).key && world.effects("pr_closed").length === 2;
+    deps.sonar = { ...sonar, issue: (key) => (isFixed(key) ? Promise.resolve({ ...testIssue(1), status: "FIXED" }) : sonar.issue(key)) };
+    await runNight({ runId: "one", resume: false }, deps, world.dir);
+    const report = readFileSync(path.join(world.dir, "one", "report.md"), "utf8");
+    assert.match(report, /\| 2 \| 0 \| 2 \| 0 \|/);
+    assert.match(report, /## Needs you\n\n- .*file2\.ts:3`: this will not be tried again.*\n\n## Rejected\n\n- .*file2\.ts/);
+    assert.match(report, /## Rejected, then cleared by a later fix\n\n- .*file1\.ts.*\n {2}- The pull request quality gate is ERROR\n/);
+    // The command reads night.json, so the answer has to be saved there too.
+    assert.match(reportSummary(world.dir, "one"), /^2 tried, 0 merged, 2 rejected, 0 reverted, 1 need you\n/);
+  });
+
+  it("keeps a rejected issue under Needs you when SonarQube cannot be asked again", async (t) => {
+    const world = new FakeWorld(tempDir(t), { issues: issues.slice(0, 1), fixGate: "ERROR" });
+    const deps = world.deps("one");
+    const { sonar } = deps;
+    const isDown = (): boolean => world.effects("pr_closed").length > 0;
+    deps.sonar = { ...sonar, issue: (key) => (isDown() ? Promise.reject(new Error("fetch failed")) : sonar.issue(key)) };
+    const night = await runNight({ runId: "one", resume: false }, deps, world.dir);
+    assert.equal(night.status, "finished");
+    assert.match(readFileSync(path.join(world.dir, "one", "report.md"), "utf8"), /## Needs you\n\n- .*file1\.ts:3`: this will not be tried again/);
+    assert.match(readFileSync(path.join(world.dir, "one", "steps.log"), "utf8"), /reporter: not every rejected issue could be checked again: fetch failed/);
   });
 
   it("ends normally when SonarQube cannot say what is still open", async (t) => {

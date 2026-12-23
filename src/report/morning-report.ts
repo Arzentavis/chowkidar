@@ -64,7 +64,7 @@ function failedLines(state: IssueState, inPlainWords: string | undefined): strin
 /** The morning report. It is built only from saved facts, so it can be written again at any time. */
 export function morningReport(night: NightState, wording?: Wording): string {
   const groups = tally(night);
-  const { tried, merged, rejected, reverted, skipped, waiting } = groups;
+  const { tried, merged, rejected, cleared, reverted, skipped, waiting } = groups;
   const needs = needsYou(night);
   const needsLines = needsYouLines(needs);
   const failed = (states: IssueState[]): string[] => states.flatMap((state) => failedLines(state, wording?.rejected[state.issue.key]));
@@ -83,7 +83,11 @@ export function morningReport(night: NightState, wording?: Wording): string {
     `| ${tried} | ${merged.length} | ${rejected.length} | ${reverted.length} |`,
     "",
     ...section("Needs you", needsLines.length === 0 ? ["Nothing."] : needsLines),
-    ...section("Rejected", failed(rejected)),
+    ...section("Rejected", failed(rejected.filter((state) => !cleared.includes(state)))),
+    ...section(
+      "Rejected, then cleared by a later fix",
+      cleared.flatMap((state) => [...failed([state]), `  - Status in SonarQube now: ${state.issueStatusOnMain}`])
+    ),
     ...section("Reverted", failed(reverted)),
     ...section("Merged", merged.map((state) => `- ${title(state)}${link("pull request", state.prUrl)}`)),
     ...section("Skipped", skipped.map((state) => `- ${title(state)}: ${oneLine(state.skipped ?? "")}`)),

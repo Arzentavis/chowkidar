@@ -140,6 +140,7 @@ The report opens with a one-line greeting, the times in IST and UTC, and how man
 
 - **Needs you:** an unproven fix that is still on main, why the night stopped early, and issues that won't be tried again. It is always there, even when nothing needs you.
 - **Rejected** and **Reverted:** each fix with its reason in plain words. Long tool output is shortened.
+- **Rejected, then cleared by a later fix:** rejected fixes whose issue is no longer open. Reporter asks SonarQube again just before it writes the report. They still count as rejected, but they don't need you. If SonarQube can't be asked, the issue stays under "Needs you".
 - **Merged**, **Skipped** and **Not finished**.
 
 A reverted fix counts as reverted, not as rejected, so tried = merged + rejected + reverted.

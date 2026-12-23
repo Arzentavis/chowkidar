@@ -53,6 +53,30 @@ it("counts tried, merged, rejected and reverted, and gives the reasons", () => {
   assert.match(report, /## Not finished\n\n- .*file5\.ts.*not started/);
 });
 
+it("lists a rejected issue that is no longer open on its own, and not under Needs you", () => {
+  const report = morningReport(night([item(1, { outcome: "rejected", rejection: rejection("One place only"), issueStatusOnMain: "FIXED" })]));
+  assert.match(report, /Nothing needs you\./);
+  assert.match(report, /\| 1 \| 0 \| 1 \| 0 \|/);
+  assert.match(report, /## Needs you\n\nNothing\.\n/);
+  assert.match(report, /## Rejected, then cleared by a later fix\n\n- .*file1\.ts:3`\n {2}- One place only\n {2}- Status in SonarQube now: FIXED\n/);
+  assert.deepEqual(report.match(/^## .*/gm), ["## Needs you", "## Rejected, then cleared by a later fix"]);
+});
+
+it("keeps a rejected issue under Needs you while it is open or its status is not known", () => {
+  for (const issueStatusOnMain of ["OPEN", "CONFIRMED", "UNKNOWN", null]) {
+    const report = morningReport(night([item(1, { outcome: "rejected", rejection: rejection("One place only"), issueStatusOnMain })]));
+    assert.match(report, /## Needs you\n\n- .*file1\.ts:3`: this will not be tried again/, String(issueStatusOnMain));
+    assert.deepEqual(report.match(/^## .*/gm), ["## Needs you", "## Rejected"], String(issueStatusOnMain));
+  }
+});
+
+it("keeps an unproven fix that is still on main under Needs you, whatever the issue's status", () => {
+  const state = { mergeSha: "m", rejection: rejection("Not analysed"), revert: revert("needs_human", "The gate is ERROR"), issueStatusOnMain: "FIXED" };
+  const report = morningReport(night([item(1, { outcome: "rejected", ...state })]));
+  assert.match(report, /## Needs you\n\n- .*file1\.ts:3`: an unproven fix is still on main/);
+  assert.doesNotMatch(report, /cleared by a later fix/);
+});
+
 it("gives raw tool output a plain reason first, and keeps the original", () => {
   const report = morningReport(
     night([

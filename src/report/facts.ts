@@ -1,5 +1,6 @@
 import type { NightState, QueueItem } from "../night/state.ts";
 import { isFinishedForGood } from "../services/memory.ts";
+import { isOpen } from "../services/sonar.ts";
 import type { IssueState } from "../types.ts";
 
 /** The night's results in groups. Each issue is in exactly one, so tried = merged + rejected + reverted. */
@@ -8,10 +9,17 @@ export interface Tally {
   merged: IssueState[];
   /** Rejected before the merge, or merged with a revert that still needs a person. */
   rejected: IssueState[];
+  /** The part of `rejected` whose issue is no longer open. It is not a group of its own, so it is not added to tried. */
+  cleared: IssueState[];
   /** Merged, not proven on main, and taken out again. */
   reverted: IssueState[];
   skipped: IssueState[];
   waiting: QueueItem[];
+}
+
+/** Reporter saved the status of a fix that never reached main. Without a clear answer the issue counts as open. */
+function isCleared({ mergeSha, issueStatusOnMain: status }: IssueState): boolean {
+  return mergeSha === null && status !== null && status !== "UNKNOWN" && !isOpen(status);
 }
 
 export function tally(night: NightState): Tally {
@@ -19,10 +27,12 @@ export function tally(night: NightState): Tally {
   const merged = done.filter((state) => state.outcome === "merged");
   const failed = done.filter((state) => state.outcome === "rejected");
   const reverted = failed.filter((state) => state.revert?.status === "merged");
+  const rejected = failed.filter((state) => !reverted.includes(state));
   return {
     tried: merged.length + failed.length,
     merged,
-    rejected: failed.filter((state) => !reverted.includes(state)),
+    rejected,
+    cleared: rejected.filter(isCleared),
     reverted,
     skipped: done.filter((state) => state.outcome === "skipped"),
     waiting: night.queue.filter((item) => item.result === null)
@@ -34,17 +44,19 @@ export interface NeedsYou {
   /** Unproven fixes that are still on main, because their revert was not merged. */
   onMain: IssueState[];
   stoppedBecause: string | null;
-  /** Fixes that were turned down for good. Chowkidar will not try these issues again. */
+  /** Fixes that were turned down for good, and whose issue is still open. Chowkidar will not try these issues again. */
   byHand: IssueState[];
 }
 
 export function needsYou(night: NightState): NeedsYou {
-  const { rejected, reverted } = tally(night);
+  const { rejected, cleared, reverted } = tally(night);
   const onMain = rejected.filter((state) => state.revert?.status === "needs_human");
   return {
     onMain,
     stoppedBecause: night.stopReason,
-    byHand: [...rejected, ...reverted].filter((state) => !onMain.includes(state) && isFinishedForGood(state))
+    byHand: [...rejected, ...reverted].filter(
+      (state) => !onMain.includes(state) && !cleared.includes(state) && isFinishedForGood(state)
+    )
   };
 }
 
